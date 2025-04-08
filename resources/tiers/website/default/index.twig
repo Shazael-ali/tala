@@ -1,0 +1,5 @@
+{{ "Home" | title }}
+{{ seo('home-' ~ language(), this.title, "", [], true) }}
+
+{{ use('app/widgets/HomeSection') }}
+{{ home_section_widget() }}

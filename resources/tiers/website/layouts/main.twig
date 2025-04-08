@@ -1,0 +1,166 @@
+{% extends '@resources/tiers/_base.twig' %}
+{% block html %}
+	{{ use('app/widgets/PageLoader') }}
+	{% set pageLoader = page_loader_widget({once:true}) %}
+	{{ parent() }}
+{% endblock %}
+{% block body %}
+	{{ 'main-layout' | layoutClass }}
+	{{ parent() }}
+{% endblock %}
+{% block content %}
+	<header class="header-wrapper">
+
+		<div class="container">
+			<div class="row">
+				<div class="col-md-2 responsive">
+					<a href="{{ "/default/index" | url }}" class="logo"></a>
+				</div>
+				<div class="col-md-10 d-flex justify-content-end menu-responsive">
+
+					<div class="menu">
+						{{ "Home" | t | link("/default/index")}}
+						{{ "About Us"  | t | link("/default/content", {id: 'cms.contents.default.about' | ref})}}
+						{{ "Tree Species"  | t | link("/default/contents", { type: 'real-estate' })}}
+						{{ "Projects"  | t | link("/default/services")}}
+						{{ "Insights"  | t | link("/default/contact")}}
+						{{ "Contact Us"  | t | link("/default/contact")}}
+
+					</div>
+					<div class="lang-container">
+						{% if languages() | length > 1 %}
+							<div class="languages">
+								{% for lang in languages() %}
+									{% if lang.value == language() %}
+										<span class="language active">
+
+											{{ lang.value == 'ar' ? 'ع' : lang.value | capitalize }}
+										</span>
+									{% else %}
+										<a
+											href="{{ url.current({language: lang.value}) }}" class="language link">
+											{# {{ lang.value == 'eng' ? 'ع' : lang.value | capitalize }} #}
+											{{lang.value | capitalize}}
+
+										</a>
+									{% endif %}
+
+								{% endfor %}
+							</div>
+						{% endif %}
+
+
+					</div>
+					<div class="sidebar">
+						{{ 'Toogle' | vue() }}
+					</div>
+
+				</div>
+
+			</div>
+		</header>
+		<main class="body-wrapper">
+			{{ content | raw }}
+		</main>
+		<footer class="footer-wrapper py-5">
+			<div class="container">
+				<div class="row">
+					<div class="col-md-6 col-lg-2 mb-3">
+						<a href="{{ "/default/index" | url }}" class="logo"></a>
+					</div>
+					<div class=" col-6 col-sm-6 col-md-6 col-lg-2  mb-3">
+
+
+						<div class='title'>Pages</div>
+						<div class='pages'>
+							{{ "Projects" | t | link('/default/content',{type: '' | ref},{ class:'page'}) }}
+							{{ "Tree Species" | t | link('/default/content',{id: '' | ref},{ class:'page'}) }}
+							{{ "Insights" | t | link('/default/content',{id: '' | ref},{ class:'page'}) }}
+						</div>
+					</div>
+					<div class="col-6  col-sm-6  col-md-6 col-lg-2  mb-3">
+						<div class='title'>About Us</div>
+						<div class='pages'>
+
+							{{ "Mission" | t | link('/default/content',{id: '' | ref},{ class:'page'}) }}
+							{{ "Vision" | t | link('/default/content',{id: '' | ref},{ class:'page'}) }}
+							{{ "Partners" | t | link('/default/content',{id: '' | ref},{ class:'page'}) }}
+						</div>
+					</div>
+					<div class="col-6  col-sm-6 col-md-6 col-lg-4  mb-3">
+						{% set phoneNumber = "social.phone" | setting('#') %}
+						{% set emailLink = "social.email"  | setting('#') %}
+						{% set addressLink = "social.address" | setting('#') %}
+
+						<div class='title'>Reach Us</div>
+						<div class='pages'>
+							{% if addressLink %}
+								<a class='page' href="https://maps.google.com/?q={{ addressLink }}" target=' _blank'>
+									{{addressLink}}
+								</a>
+							{% endif %}
+
+							{% if emailLink  %}
+								<a class='page' href="mailto:{{ emailLink }}" target=' _blank'>{{emailLink}}</a>
+
+							{% endif %}
+
+							{% if phoneNumber  %}
+								<a class='page' href="https://wa.me/{{ phoneNumber}}" target="_blank">{{phoneNumber}}</a>
+							{% endif %}
+
+						</div>
+					</div>
+
+					<div class=" col-6 col-sm-6 col-md-6 col-lg-2  mb-3">
+						<div class="socials">
+							<div class='title'>
+								Follow Us
+							</div>
+
+							<div class="social">
+								{% if  ('social.instagram' | setting) != "#"  and ('social.instagram' | setting) is not empty  %}
+									<a href="{{ 'social.instagram' |setting('#') }}" target="_blank">
+										<div class="instagram"></div>
+									</a>
+								{% endif %}
+
+								{% if  ('social.linkedin' | setting) != "#"  and ('social.linkedin' | setting) is not empty  %}
+									<a href="{{ 'social.linkedin' |setting('#') }}" target="_blank">
+										<div class="linkedin"></div>
+									</a>
+								{% endif %}
+
+								{% if  ('social.twitter' | setting) != "#"  and ('social.twitter' | setting) is not empty  %}
+									<a href="{{ 'social.twitter' |setting('#') }}" target="_blank">
+										<div class="x"></div>
+									</a>
+								{% endif %}
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-6">
+						<div class="rights">
+							&copy;
+							{{ 'All rights reserved' | t }},
+							<span class="name">{{ app().name }}</span>
+							<span class="year">{{ "now" | date("Y") }}</span>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="power">
+							{{ 'Powered by' | t }}
+							<a href="https://codendot.com" target="_blank">Codendot</a>
+						</div>
+					</div>
+				</div>
+
+
+			</div>
+
+
+		</footer>
+	{% endblock %}

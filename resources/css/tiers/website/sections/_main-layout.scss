@@ -1,0 +1,254 @@
+@import "@scss/mixins/font-size";
+
+.main-layout {
+	.header-wrapper {
+		// position: sticky;
+		// top: 0;
+		// z-index: 3;
+		min-height: 100px;
+		.responsive {
+			@include max-screen(1043px) {
+				width: 75%;
+			}
+		}
+		.menu-responsive {
+			@include max-screen(1043px) {
+				width: 20%;
+			}
+		}
+		.logo {
+			position: relative;
+			display: block;
+			height: 100px;
+			background: url("#{$imagesPath}/logo.svg") no-repeat left center;
+		}
+
+		.menu {
+			position: relative;
+			display: flex;
+			flex-direction: row;
+			gap: 20px;
+			height: 100px;
+			@include max-screen(1043px) {
+				display: none;
+			}
+			> a {
+				flex: auto;
+				position: relative;
+				display: flex;
+				flex-direction: row;
+				justify-content: center;
+				align-items: center;
+				text-decoration: none;
+				color: $primary;
+				@include font-size(1.3);
+				transition: all 0.25s ease;
+				font-weight: 500;
+
+				&:hover {
+					color: $info;
+				}
+
+				&.active {
+					color: $info;
+					background: white;
+				}
+			}
+		}
+		.lang-container {
+			margin: auto 15px;
+			.languages {
+				display: flex;
+				// gap: 10px;
+				border: 2px solid $primary;
+				border-radius: 12px;
+				text-transform: uppercase;
+
+				.language {
+					width: 100%;
+					padding: 6px;
+					text-align: center;
+					&.link {
+						text-decoration: none;
+						transition: all 0.25s ease;
+					}
+					&.active {
+						background: $primary;
+						color: $white;
+						border-radius: 9px;
+					}
+				}
+			}
+		}
+		.sidebar {
+			display: none;
+			@include max-screen(1043px) {
+				margin: auto 2px;
+				display: block;
+			}
+		}
+
+		// .socials {
+		//     position: relative;
+		//     display: flex;
+		//     flex-direction: row;
+		//     gap: 5px;
+		//     height: 100px;
+
+		//     > a {
+		//         flex: auto;
+		//         position: relative;
+		//         display: flex;
+		//         flex-direction: row;
+		//         justify-content: center;
+		//         align-items: center;
+		//         text-decoration: none;
+		//         color: $gray-5;
+		//         @include font-size(1);
+		//         transition: all 0.25s ease;
+
+		//         &:hover {
+		//             color: $primary;
+		//             scale: 1.2;
+		//         }
+		//     }
+		// }
+	}
+	.body-wrapper {
+		position: relative;
+		z-index: 2;
+		flex: auto;
+	}
+	.footer-wrapper {
+		position: sticky;
+		bottom: 0;
+		z-index: 3;
+		margin-top: auto;
+		min-height: 50px;
+		background: $primary;
+		user-select: none;
+
+		.logo {
+			position: relative;
+			display: block;
+			height: 100px;
+			background: url("#{$imagesPath}/logo-w.svg") no-repeat left center;
+			background-size: contain;
+			width: 150px;
+			margin: auto;
+		}
+		.title {
+			font-weight: 600;
+			font-size: 20px;
+			color: $white;
+			margin-bottom: 8px;
+			margin-left: 24px;
+			margin-right: 24px;
+		}
+		.pages {
+			display: flex;
+			flex-direction: column;
+			margin: 0 22px;
+			.page {
+				font-size: 15px;
+				color: $white;
+				font-weight: 300;
+				text-decoration: none;
+				text-transform: capitalize;
+				line-height: 28px;
+				margin-bottom: 10px;
+			}
+		}
+		.socials {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-end;
+			@include max-screen(1000px) {
+				align-items: flex-start !important;
+			}
+
+			.title {
+				font-weight: 600;
+				font-size: 20px;
+				color: $white;
+				margin-bottom: 8px;
+				margin-left: 24px;
+				margin-right: 24px;
+			}
+			.social {
+				display: flex;
+				@include max-screen(1000px) {
+					margin: 0 20px;
+				}
+
+				.instagram,
+				.linkedin,
+				.x {
+					width: 40px;
+					height: 40px;
+					background-size: cover;
+					text-decoration: none;
+				}
+				.instagram {
+					background: url("#{$imagesPath}/social/instagram.svg") no-repeat left
+						center;
+				}
+				.linkedin {
+					background: url("#{$imagesPath}/social/mdi_linkedin.svg") no-repeat
+						left center;
+				}
+				.x {
+					background: url("#{$imagesPath}/social/x.svg") no-repeat left center;
+				}
+			}
+		}
+	}
+
+	.rights {
+		position: relative;
+		height: 50px;
+		line-height: 50px;
+		display: flex;
+		flex-direction: row;
+		gap: 5px;
+		color: $white;
+		@include max-screen(790px) {
+			justify-content: center;
+		}
+
+		.name {
+			font-weight: bold;
+			color: $white;
+		}
+
+		.year {
+			color: $white;
+		}
+	}
+
+	.power {
+		position: relative;
+		height: 50px;
+		line-height: 50px;
+		text-align: right;
+		color: $white;
+		@include max-screen(790px) {
+			text-align: center;
+		}
+
+		@include ar {
+			text-align: left;
+		}
+
+		a {
+			text-decoration: none;
+			font-weight: bold;
+			transition: all 0.25s ease;
+			color: $white;
+
+			&:hover {
+				color: $info;
+			}
+		}
+	}
+}
