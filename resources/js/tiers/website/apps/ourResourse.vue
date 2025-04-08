@@ -26,8 +26,8 @@ onMounted(() => {
 
             breakpoints: {
                 0: { slidesPerView: 2 },
-                575: { slidesPerView: 4 },
-                768: { slidesPerView: 4 },
+                575: { slidesPerView: 2 },
+                768: { slidesPerView: 3 },
                 992: { slidesPerView: 4 },
                 1200: { slidesPerView: 6 }
             },
@@ -42,15 +42,42 @@ onMounted(() => {
         class="swiper my-5"
     >
         <div class="swiper-wrapper">
-            <div class="swiper-slide">Slide 1</div>
-            <div class="swiper-slide">Slide 2</div>
-            <div class="swiper-slide">Slide 3</div>
-            <div class="swiper-slide">Slide 4</div>
-            <div class="swiper-slide">Slide 5</div>
-            <div class="swiper-slide">Slide 6</div>
-            <div class="swiper-slide">Slide 7</div>
-            <div class="swiper-slide">Slide 8</div>
-            <div class="swiper-slide">Slide 9</div>
+            <div class="swiper-slide">
+                <div class="country-image"></div>
+                <p>Saudi</p>
+            </div>
+            <div class="swiper-slide">
+                <div class="country-image"></div>
+                <p>Saudi</p>
+            </div>
+            <div class="swiper-slide">
+                <div class="country-image"></div>
+                <p>Saudi</p>
+            </div>
+            <div class="swiper-slide">
+                <div class="country-image"></div>
+                <p>Saudi</p>
+            </div>
+            <div class="swiper-slide">
+                <div class="country-image"></div>
+                <p>Saudi</p>
+            </div>
+            <div class="swiper-slide">
+                <div class="country-image"></div>
+                <p>Saudi</p>
+            </div>
+            <div class="swiper-slide">
+                <div class="country-image"></div>
+                <p>Saudi</p>
+            </div>
+            <div class="swiper-slide">
+                <div class="country-image"></div>
+                <p>Saudi</p>
+            </div>
+            <div class="swiper-slide">
+                <div class="country-image"></div>
+                <p>Saudi</p>
+            </div>
         </div>
 
 
@@ -58,6 +85,7 @@ onMounted(() => {
 </template>
 
 <style lang="scss">
+@import '@scss/bootstrap';
 @import 'swiper/css';
 @import 'swiper/css/navigation';
 @import 'swiper/css/effect-fade';
@@ -65,15 +93,35 @@ onMounted(() => {
 
 .swiper {
     width: 100%;
-    height: 118px;
+    height: 250px;
 
     .swiper-slide {
+        width: 200px !important;
         display: flex;
         align-items: center;
         justify-content: center;
-        background: #eee;
+        background: $white;
         border-radius: 20px;
-        height: 100px;
+        height: 200px;
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        box-shadow: rgba(0, 0, 0, 0.25) 0px 5px 15px;
+        margin: 10px 0;
+
+        .country-image {
+            width: 180px;
+            height: 180px;
+            background: url("#{$imagesPath}/kingdom-of-saudi-arabia.png") no-repeat center center;
+            background-size: contain;
+        }
+
+        p {
+            margin: 10px auto;
+            font-size: 20px;
+            color: $primary;
+            font-weight: 600;
+        }
     }
 }
 </style>
