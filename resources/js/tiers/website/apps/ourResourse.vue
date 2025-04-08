@@ -96,7 +96,7 @@ onMounted(() => {
     height: 250px;
 
     .swiper-slide {
-        width: 200px !important;
+        width: 206px !important;
         display: flex;
         align-items: center;
         justify-content: center;
