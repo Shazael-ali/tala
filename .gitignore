@@ -105,11 +105,3 @@ dev-dist
 
 .htaccess
 .env
-
-# to removed
-public/dev
-public/prod
-public/sw*
-public/workbox*
-
-
