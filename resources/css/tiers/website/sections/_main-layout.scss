@@ -9,11 +9,17 @@
 		.responsive {
 			@include max-screen(1043px) {
 				width: 75%;
+				@include ar {
+					width: 20%;
+				}
 			}
 		}
 		.menu-responsive {
 			@include max-screen(1043px) {
 				width: 20%;
+				@include ar {
+					width: 75%;
+				}
 			}
 		}
 		.logo {

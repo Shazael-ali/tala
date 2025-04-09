@@ -8,6 +8,11 @@ return [
     'Tree Species' => 'أنواع الأشجار',
     'Projects' => 'المشاريع',
     'Insights' => 'رأي',
-    'Contact Us' => 'تواصل معنا'
-
+    'Contact Us' => 'تواصل معنا',
+    'pages' => 'الصفحات',
+    'Reach Us' => 'تواصل معنا',
+    'Follow Us'=> 'تابعنا',
+    'Mission'=>'المهام',
+    'Vision'=> 'رؤية',
+    'Partners'=> 'الشركاء'
 ];
