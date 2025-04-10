@@ -9,6 +9,14 @@ import 'swiper/css/effect-fade'; // Needed for fade effect
 const swiperInstance = ref<Swiper | null>(null);
 const swiperEl = ref<HTMLElement | null>(null);
 
+type Props = {
+    resourse: any[];
+};
+
+const { resourse } = defineProps<Props>();
+console.log(resourse);
+
+
 onMounted(() => {
     if (swiperEl.value) {
         swiperInstance.value = new Swiper(swiperEl.value, {
