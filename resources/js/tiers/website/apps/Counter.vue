@@ -181,64 +181,23 @@ onBeforeUnmount(() => observer?.disconnect());
 
         h1 {
             font-weight: 700;
+
+            @include max-screen(767px) {
+                font-size: 1.2rem;
+            }
         }
 
         p {
             font-size: 22px;
             font-weight: 400;
             line-height: 18px;
+
+            @include max-screen(767px) {
+                font-size: 15px;
+            }
         }
 
 
     }
 }
-
-
-// .counter-container {
-//     display: flex;
-//     justify-content: space-between;
-//     flex-wrap: wrap;
-//     gap: 30px;
-
-//     .counter-item {
-//         display: flex;
-//         align-items: center;
-//         gap: 20px;
-//         text-align: center;
-//         margin: 20px;
-
-//         &.satisfiedClient {
-//             flex-direction: row-reverse;
-//         }
-
-//         .counter-value {
-//             font-size: 2rem;
-//             color: $info;
-//             //font-family: $secondary-font;
-//             margin-bottom: 10px;
-//         }
-
-//         .counter-image {
-//             img {
-//                 max-width: 100px;
-//                 height: auto;
-//             }
-//         }
-
-//         p {
-//             margin: 0;
-//             font-size: 1rem;
-//             color: $dark;
-//         }
-//     }
-
-//     @include xs {
-//         flex-direction: column;
-//         gap: 20px;
-
-//         .counter-item {
-//             margin: 10px 0;
-//         }
-//     }
-// }
 </style>

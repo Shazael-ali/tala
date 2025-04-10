@@ -1,78 +1,32 @@
-{# <div class="container">
-	<div class="main-image">
-		<div class='my-5'>
-			<h1 class='title'>Cultivating Nature,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										Sustaining the Future</h1>
-			<p>Discover a world of premium trees and sustainable greenery.</p>
-			<div class='btn-common '>
-				<a href="#">Our Trees</a>
-			</div>
-		</div>
-
-		<div class='container-main-image'>
-			<div class="circle-bg"></div>
-			<div class='floating-island'>
-				<img src="/images/svg/top.svg" alt="Floating island with colorful trees and plants" class="island-image">
-			</div>
-			<div class='shadow'></div>
-		</div>
-	</div>
-</div> #}
-{# {{ contents | json }} #}
-{# {{ content | json }}
-{{ content.local.title }}
-{{ content.local.title }} #}
-{#contents.local.title}}
-{{ content.local.excerpt | nl2br }#}
-	{# <section class='container main-image'> <div class='main-content'>
-		<div class="title">{{content.local.excerpt | t | nl2br}}</div>
-		<p class="description">{{content.local.description | t | nl2br}}</p>
-
-		<div class='btn-common '>
-			<a href="#">{{'Our Trees' | t}}</a>
-		</div>
-
-
-	</div>
-
-	<!-- main image -->
-	<div class='image'>
-
-        <img src="/images/svg/Group.png"  class='container-fluid'alt="">
-		<div class='floating-island'>
-			<img src="{{ content.attrs.image.url }}" alt="Floating island with colorful trees and plants" class="island-image">
-		</div>
-		<div class='shadow'></div>
-
-	</div>
-</section> #}
 <div class='container main-image'>
 
-<div class="row">
-<div class="col-md-5">
-<div class='main-content'>
-	<div class="title">{{content.local.excerpt | t | nl2br}}</div>
-	<p class="description">{{content.local.description | t | nl2br}}</p>
+	<div class="row">
+		<div class="col-md-12 col-lg-6">
+			<div class='main-content'>
+				<div class="title">{{content.local.excerpt | t | nl2br}}</div>
+				<p class="description">{{content.local.description | t | nl2br}}</p>
 
-	<div class='btn-common '>
-		<a href="#">{{'Our Trees' | t}}</a>
+				<div class='btn-common '>
+					<a href="#">{{'Our Trees' | t}}</a>
+				</div>
+			</div>
+
+		</div>
+		<div class="col-md-12 col-lg-6">
+
+			<div class='image'>
+
+				<img src="/images/svg/Group.svg" class='container-fluid' alt="">
+				<div class='floating-island'>
+					<img src="{{ content.attrs.image.url }}" alt="Floating island with colorful trees and plants" class="island-image">
+				</div>
+				<div class='shadow'></div>
+
+			</div>
+		</div>
+
+
 	</div>
-</div>
-
-</div>
-<div class="col-md-7">
-<div class='image'>
-
-	<img src="/images/svg/Group.svg" class='container-fluid' alt="">
-	<div class='floating-island'>
-		<img src="{{ content.attrs.image.url }}" alt="Floating island with colorful trees and plants" class="island-image">
-	</div>
-	<div class='shadow'></div>
-
-</div></div>
-
-
-</div>
 </div>
 <div class='container my-5'>
 	<h1 class='main-title text-center'>
@@ -113,35 +67,24 @@
 <section class='home-project'>
 	<div class='container my-5'>
 		<div class="row">
-            <div class="counter">
-            <div>
-<h1 class='main-title'>{{ content.local.projectTitle }}
-</h1>
+			<div class="counter">
+				<div>
+					<h1 class='main-title'>{{ content.local.projectTitle }}
+					</h1>
 
-<p class='main-font my-3'>{{content.local.projectDetails}}</p>
+					<p class='main-font my-3'>{{content.local.projectDetails}}</p>
 
-<div class='btn-common '>
-	<a href="#">{{'Our Project' | t}}</a>
-</div>
+					<div class='btn-common '>
+						<a href="#">{{'Our Project' | t}}</a>
+					</div>
 
-            </div>
-<div>
-	{{ 'Counter' | vue({content:counterData}) }}</div>
-
-            </div>
-			{# <div class="col-md-4">
-
+				</div>
+				<div>
+					{{ 'Counter' | vue({content:counterData}) }}</div>
 			</div>
-			<div class="col-md-8">
-{{ 'Counter' | vue({content:counterData}) }}
-			</div> #}
 		</div>
 	</div>
 </section>
-
-
-
-
 
 
 <div class='container my-5'>

@@ -157,7 +157,9 @@
 			background: url("#{$imagesPath}/logo-w.svg") no-repeat left center;
 			background-size: contain;
 			width: 150px;
-			margin: auto;
+			@include max-screen(1000px) {
+				margin: auto;
+			}
 		}
 		.title {
 			font-weight: 600;
@@ -260,6 +262,9 @@
 
 		@include ar {
 			text-align: left;
+			@include max-screen(790px) {
+				text-align: center;
+			}
 		}
 
 		a {

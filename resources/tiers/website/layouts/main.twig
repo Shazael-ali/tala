@@ -65,12 +65,10 @@
 		<footer class="footer-wrapper py-5">
 			<div class="container">
 				<div class="row">
-					<div class="col-md-6 col-lg-2 mb-3">
+					<div class="col-md-6 col-lg-3 mb-3">
 						<a href="{{ "/default/index" | url }}" class="logo"></a>
 					</div>
 					<div class=" col-6 col-sm-6 col-md-6 col-lg-2  mb-3">
-
-
 						<div class='title'>
 							{{ 'pages' | t}}
 						</div>
@@ -92,7 +90,7 @@
 							{{ "Partners" | t | link('/default/content',{id: '' | ref},{ class:'page'}) }}
 						</div>
 					</div>
-					<div class="col-6  col-sm-6 col-md-6 col-lg-4  mb-3">
+					<div class="col-6  col-sm-6 col-md-6 col-lg-3  mb-3">
 						{% set phoneNumber = "social.phone" | setting('#') %}
 						{% set emailLink = "social.email"  | setting('#') %}
 						{% set addressLink = "social.address" | setting('#') %}
@@ -160,7 +158,8 @@
 
 					<div class="col-md-6">
 						<div class="power">
-							{{ 'Powerd by' | t }}
+							{{ 'Powered  by' | t }}
+
 							<a href="https://codendot.com" target="_blank">Codendot</a>
 						</div>
 					</div>
