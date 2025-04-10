@@ -1,8 +1,8 @@
-<div class="container">
+{# <div class="container">
 	<div class="main-image">
 		<div class='my-5'>
 			<h1 class='title'>Cultivating Nature,
-																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																						Sustaining the Future</h1>
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										Sustaining the Future</h1>
 			<p>Discover a world of premium trees and sustainable greenery.</p>
 			<div class='btn-common '>
 				<a href="#">Our Trees</a>
@@ -11,91 +11,147 @@
 
 		<div class='container-main-image'>
 			<div class="circle-bg"></div>
-
 			<div class='floating-island'>
 				<img src="/images/svg/top.svg" alt="Floating island with colorful trees and plants" class="island-image">
 			</div>
 			<div class='shadow'></div>
 		</div>
 	</div>
-</div>
+</div> #}
 {# {{ contents | json }} #}
 {# {{ content | json }}
 {{ content.local.title }}
 {{ content.local.title }} #}
 {#contents.local.title}}
 {{ content.local.excerpt | nl2br }#}
+	{# <section class='container main-image'> <div class='main-content'>
+		<div class="title">{{content.local.excerpt | t | nl2br}}</div>
+		<p class="description">{{content.local.description | t | nl2br}}</p>
+
+		<div class='btn-common '>
+			<a href="#">{{'Our Trees' | t}}</a>
+		</div>
 
 
-	<div class='container my-5'> <h1 class='main-title text-center'>Who we are ?
-	</h1>
-	<p class='main-font text-center'>At Tala Nursery, we are more than just a tree provider—we are passionate cultivators of sustainable greenery. With years of expertise in premium tree cultivation, we bring life to landscapes, enhance biodiversity, and contribute to a greener future.</p>
+	</div>
 
-	<div class='btn-common text-center'>
-		<a href="#">About Us</a>
+	<!-- main image -->
+	<div class='image'>
+
+        <img src="/images/svg/Group.png"  class='container-fluid'alt="">
+		<div class='floating-island'>
+			<img src="{{ content.attrs.image.url }}" alt="Floating island with colorful trees and plants" class="island-image">
+		</div>
+		<div class='shadow'></div>
+
+	</div>
+</section> #}
+<div class='container main-image'>
+
+<div class="row">
+<div class="col-md-5">
+<div class='main-content'>
+	<div class="title">{{content.local.excerpt | t | nl2br}}</div>
+	<p class="description">{{content.local.description | t | nl2br}}</p>
+
+	<div class='btn-common '>
+		<a href="#">{{'Our Trees' | t}}</a>
 	</div>
 </div>
 
-<!-- section project -->
+</div>
+<div class="col-md-7">
+<div class='image'>
+
+	<img src="/images/svg/Group.svg" class='container-fluid' alt="">
+	<div class='floating-island'>
+		<img src="{{ content.attrs.image.url }}" alt="Floating island with colorful trees and plants" class="island-image">
+	</div>
+	<div class='shadow'></div>
+
+</div></div>
+
+
+</div>
+</div>
+<div class='container my-5'>
+	<h1 class='main-title text-center'>
+		{{ content.local.aboutTitle  | t }}
+
+	</h1>
+	<p class='main-font text-center'>
+		{{ content.local.aboutDetails  | t }}</p>
+
+
+	<div class='btn-common text-center'>
+		<a href="#">{{'About Us' | t}}</a>
+
+	</div>
+</div>
+{% set counterData = {
+    'projectCompleted': {
+        value: content.attrs.projectCompleted,
+        image: content.attrs.projectCompletedImage.url,
+        className: 'completed',
+        alt: 'Projects completed'
+    },
+    'satisfiedClient': {
+        value: content.attrs.satisfied,
+        image: content.attrs.satisfiedImage.url,
+        className: 'satisfiedClient',
+        alt: 'Satisfied clients'
+    },
+    'planted': {
+        value: content.attrs.planted,
+        image: content.attrs.plantedImage.url,
+        className: 'planted',
+        alt: 'Trees planted'
+    }
+} %}
+
+
 <section class='home-project'>
 	<div class='container my-5'>
 		<div class="row">
-			<div class="col-md-5">
-				<h1 class='main-title'>Growing a Greener Future
-				</h1>
+            <div class="counter">
+            <div>
+<h1 class='main-title'>{{ content.local.projectTitle }}
+</h1>
 
-				<p class='main-font my-3'>We take pride in our unwavering commitment to sustainable practices, including responsible forestry and premium tree cultivation.</p>
-				<div class='btn-common '>
-					<a href="#">Our Project</a>
-				</div>
-			</div>
-			<div class="col-md-7">
-				<div class="counter-container">
-					<div class='completed'>
-						<div><img src="/images/Rectangle52.png" class="img-fluid" alt=""></div>
+<p class='main-font my-3'>{{content.local.projectDetails}}</p>
 
-						<div class='btn-counter counter'>+300k</div>
-						<div></div>
-					</div>
-					<div class='satisfiedClient'>
-						<div class='btn-counter counter'>+500K</div>
+<div class='btn-common '>
+	<a href="#">{{'Our Project' | t}}</a>
+</div>
 
-						<div>
-							<div><img src="/images/Rectangle 50.png" class="img-fluid" alt=""></div>
-						</div>
+            </div>
+<div>
+	{{ 'Counter' | vue({content:counterData}) }}</div>
 
-					</div>
-
-					<div class='planted'>
-
-						<div>
-							<div><img src="/images/Rectangle 46.png" class="img-fluid" alt=""></div>
-						</div>
-
-						<div class='btn-counter counter'>+300k</div>
-					</div>
-
-
-				</div>
-
+            </div>
+			{# <div class="col-md-4">
 
 			</div>
+			<div class="col-md-8">
+{{ 'Counter' | vue({content:counterData}) }}
+			</div> #}
 		</div>
 	</div>
-
 </section>
 
 
+
+
+
+
 <div class='container my-5'>
-	<h1 class='main-title text-center'>Our Resources</h1>
+	<h1 class='main-title text-center'>{{content.local.resources}}</h1>
 	{{ 'ourResourse' | vue() }}
 	<div class="resourse"></div>
 </div>
-
-
 <div class='container my-5'>
 	<div class='featured-projects'>
-		<h1 class='main-title text-center'>Our Featured Projects</h1>
+		<h1 class='main-title text-center'>{{content.local.featuredProjects}}</h1>
 		<div class="parent">
 			<div class="child">
 				<a href="#">

@@ -7,8 +7,10 @@ import { ref } from 'vue';
 const sidebarOpen = ref(false)
 const sidebar = () => {
     sidebarOpen.value = !sidebarOpen.value;
+    document.body.style.overflow = sidebarOpen.value ? 'hidden' : '';
 }
 </script>
+
 <template>
     <div
         class="icon"
@@ -16,30 +18,63 @@ const sidebar = () => {
     >
         <Icon :path="mdiMenu" />
     </div>
-    <div
-        class="sideBar"
-        @click="sidebar"
-        :class="{ 'showSideBar': sidebarOpen }"
-    >
-        <MenuElement></MenuElement>
+    <div class="sideBarWrapper">
+        <div
+            class="sideBar"
+            @click="sidebar"
+            :class="{ 'showSideBar': sidebarOpen }"
+        >
+            <MenuElement></MenuElement>
+        </div>
     </div>
-
 </template>
+
 <style lang="scss">
 @import '@scss/bootstrap';
 
-.sideBar {
-    display: none;
+.icon {
+    color: $primary;
+    cursor: pointer;
+
+    &:hover {
+        color: $info;
+    }
+}
+
+.sideBarWrapper {
     position: absolute;
     top: 0;
-    left: 0;
-    background-color: $white;
-    z-index: 20;
-    width: 80%;
+    right: 0;
     height: 100%;
+    overflow: hidden;
+    z-index: 20;
+    width: 0;
+    transition: width .5s ease;
+    background-color: $white;
 
-    &.showSideBar {
-        display: block !important;
+    @include ar {
+        right: auto;
+        left: 0;
+    }
+
+    .sideBar {
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity .5s ease;
+        pointer-events: none;
+
+        &.showSideBar {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    }
+}
+
+// if showSideBar exist put sideBarWapper form 0 to 100%
+:has(.showSideBar) {
+    &.sideBarWrapper {
+        width: 100%;
     }
 }
 </style>

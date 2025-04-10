@@ -2,15 +2,24 @@
 
 .main-layout {
 	.header-wrapper {
-		// position: sticky;
-		// top: 0;
-		// z-index: 3;
-		min-height: 100px;
+		position: absolute;
+		top: 0;
+		z-index: 3;
+		left: 0;
+		right: 0;
+		margin: auto;
+		width: 100%;
+		height: 100%;
 		.responsive {
 			@include max-screen(1043px) {
 				width: 75%;
 				@include ar {
 					width: 20%;
+				}
+			}
+			@include max-screen(770px) {
+				@include ar {
+					width: 38%;
 				}
 			}
 		}
@@ -21,12 +30,20 @@
 					width: 75%;
 				}
 			}
+			@include max-screen(770px) {
+				@include ar {
+					width: 62%;
+				}
+			}
 		}
 		.logo {
 			position: relative;
 			display: block;
 			height: 100px;
 			background: url("#{$imagesPath}/logo.svg") no-repeat left center;
+			@include ar {
+				background: url("#{$imagesPath}/logo.svg") no-repeat right center;
+			}
 		}
 
 		.menu {
@@ -65,15 +82,16 @@
 			margin: auto 15px;
 			.languages {
 				display: flex;
-				// gap: 10px;
 				border: 2px solid $primary;
 				border-radius: 12px;
 				text-transform: uppercase;
+				width: 89px;
 
 				.language {
 					width: 100%;
 					padding: 6px;
 					text-align: center;
+					height: 39px;
 					&.link {
 						text-decoration: none;
 						transition: all 0.25s ease;
@@ -126,8 +144,6 @@
 		flex: auto;
 	}
 	.footer-wrapper {
-		position: sticky;
-		bottom: 0;
 		z-index: 3;
 		margin-top: auto;
 		min-height: 50px;

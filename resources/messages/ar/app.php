@@ -14,5 +14,8 @@ return [
     'Follow Us'=> 'تابعنا',
     'Mission'=>'المهام',
     'Vision'=> 'رؤية',
-    'Partners'=> 'الشركاء'
+    'Partners'=> 'الشركاء',
+    'k'=>'ك',
+    'Our Project'=>'مشاريعنا',
+    'Our Trees'=> 'أشجارنا'
 ];

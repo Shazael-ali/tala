@@ -2,12 +2,12 @@
 
 return [
     [
-        'name' => 'real-estate',
-        'label' => 'Real Estate',
+        'name' => 'resources',
+        'label' => 'Resources',
     ],
     [
-        'name' => 'news',
-        'label' => 'News',
+        'name' => 'project',
+        'label' => 'Project',
     ],
     [
         'name' => 'events',

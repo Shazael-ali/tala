@@ -11,29 +11,63 @@ import { translate } from '@/lib/metadata';
     </div>
 
     <div class="element">
-        <div>{{ translate('Home') }}</div>
-        <div>{{ translate('About Us') }}</div>
-        <div>{{ translate('Tree Species') }}</div>
-        <div>{{ translate('Projects') }}</div>
-        <div>{{ translate('Insights') }}</div>
-        <div>{{ translate('Contact Us') }}</div>
+        <div><a href="#"> {{ translate('Home') }} </a></div>
+        <div><a href="#"> {{ translate('About Us') }} </a> </div>
+        <div><a href="#"> {{ translate('Tree Species') }} </a></div>
+        <div><a href="#"> {{ translate('Projects') }} </a></div>
+        <div><a href="#"> {{ translate('Insights') }} </a></div>
+        <div><a href="#"> {{ translate('Contact Us') }}</a> </div>
+        <div><a href="#"> {{ translate('Powerd by') }}
+                <a
+                    href="https://codendot.com"
+                    target="_blank"
+                >Codendot</a>
+            </a>
+        </div>
+
+
     </div>
 </template>
 <style lang="scss">
 @import '@scss/bootstrap';
 
+.close {
+    text-align: center;
+    margin: 35px auto;
+    border: 2px solid $primary;
+    border-radius: 50%;
+    width: fit-content;
+    padding: 5px;
+
+    svg {
+        color: $primary;
+
+    }
+
+    &:hover {
+        color: $info;
+    }
+}
+
 .element {
-    // @include ar {
-    //     text-align: left;
-    // }
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    font-size: 3rem;
+    font-size: 1.5rem;
+    color: $primary;
+    font-weight: 600;
 
     div {
-        margin: 20px 0;
+        margin: 10px 0;
+
+        a {
+            text-decoration: none;
+
+            &:hover {
+                color: $info
+            }
+        }
     }
 }
 </style>
