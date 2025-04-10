@@ -17,13 +17,7 @@ import { translate } from '@/lib/metadata';
         <div><a href="#"> {{ translate('Projects') }} </a></div>
         <div><a href="#"> {{ translate('Insights') }} </a></div>
         <div><a href="#"> {{ translate('Contact Us') }}</a> </div>
-        <div><a href="#"> {{ translate('Powerd by') }}
-                <a
-                    href="https://codendot.com"
-                    target="_blank"
-                >Codendot</a>
-            </a>
-        </div>
+
 
 
     </div>

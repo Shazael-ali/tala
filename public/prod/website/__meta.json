@@ -17,8 +17,8 @@
       "_m1acc306cb73853cd.wWmbemV9.js"
     ]
   },
-  "_MenuElement.vue_vue_type_style_index_0_lang.BOOXCqph.js": {
-    "file": "chunk/MenuElement.vue_vue_type_style_index_0_lang.BOOXCqph.js",
+  "_MenuElement.vue_vue_type_style_index_0_lang.C4KIpJbt.js": {
+    "file": "chunk/MenuElement.vue_vue_type_style_index_0_lang.C4KIpJbt.js",
     "name": "MenuElement.vue_vue_type_style_index_0_lang",
     "imports": [
       "_Icon.krXkihzf.js",
@@ -182,13 +182,13 @@
     ]
   },
   "resources/js/tiers/website/startup/MenuElement.ts": {
-    "file": "apps/menuelement.DApud0Wh.js",
+    "file": "apps/menuelement.CorWqMSw.js",
     "name": "website_menuelement",
     "src": "resources/js/tiers/website/startup/MenuElement.ts",
     "isEntry": true,
     "imports": [
       "_app.Bk58NGsM.js",
-      "_MenuElement.vue_vue_type_style_index_0_lang.BOOXCqph.js",
+      "_MenuElement.vue_vue_type_style_index_0_lang.C4KIpJbt.js",
       "_me14e0fa4315d653a.B9jikOr3.js",
       "_m1acc306cb73853cd.wWmbemV9.js",
       "_ma81f66c6d5f22377.CkBv0QqE.js",
@@ -200,7 +200,7 @@
     ]
   },
   "resources/js/tiers/website/startup/Toogle.ts": {
-    "file": "apps/toogle.YL1QoJCG.js",
+    "file": "apps/toogle.Clj9Gn5Z.js",
     "name": "website_toogle",
     "src": "resources/js/tiers/website/startup/Toogle.ts",
     "isEntry": true,
@@ -208,7 +208,7 @@
       "_app.Bk58NGsM.js",
       "_Icon.krXkihzf.js",
       "_m4b0a411a2715d124.C5NKtCo3.js",
-      "_MenuElement.vue_vue_type_style_index_0_lang.BOOXCqph.js",
+      "_MenuElement.vue_vue_type_style_index_0_lang.C4KIpJbt.js",
       "_mfe0bafd0e8f400a4.B_Hs1w-O.js",
       "_m1acc306cb73853cd.wWmbemV9.js",
       "_ma81f66c6d5f22377.CkBv0QqE.js",
