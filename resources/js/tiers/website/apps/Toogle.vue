@@ -42,7 +42,7 @@ const sidebar = () => {
 }
 
 .sideBarWrapper {
-    position: absolute;
+    position: fixed;
     top: 0;
     right: 0;
     height: 100%;
@@ -51,6 +51,7 @@ const sidebar = () => {
     width: 0;
     transition: width .5s ease;
     background-color: $white;
+
 
     @include ar {
         right: auto;

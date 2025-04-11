@@ -10,11 +10,11 @@ const swiperInstance = ref<Swiper | null>(null);
 const swiperEl = ref<HTMLElement | null>(null);
 
 type Props = {
-    resourse: any[];
+    resourses: any[];
 };
 
-const { resourse } = defineProps<Props>();
-console.log(resourse);
+const { resourses } = defineProps<Props>();
+console.log(resourses);
 
 
 onMounted(() => {
@@ -50,41 +50,15 @@ onMounted(() => {
         class="swiper my-5"
     >
         <div class="swiper-wrapper">
-            <div class="swiper-slide">
-                <div class="country-image"></div>
-                <p>Saudi</p>
-            </div>
-            <div class="swiper-slide">
-                <div class="country-image"></div>
-                <p>Saudi</p>
-            </div>
-            <div class="swiper-slide">
-                <div class="country-image"></div>
-                <p>Saudi</p>
-            </div>
-            <div class="swiper-slide">
-                <div class="country-image"></div>
-                <p>Saudi</p>
-            </div>
-            <div class="swiper-slide">
-                <div class="country-image"></div>
-                <p>Saudi</p>
-            </div>
-            <div class="swiper-slide">
-                <div class="country-image"></div>
-                <p>Saudi</p>
-            </div>
-            <div class="swiper-slide">
-                <div class="country-image"></div>
-                <p>Saudi</p>
-            </div>
-            <div class="swiper-slide">
-                <div class="country-image"></div>
-                <p>Saudi</p>
-            </div>
-            <div class="swiper-slide">
-                <div class="country-image"></div>
-                <p>Saudi</p>
+            <div
+                class="swiper-slide"
+                v-for="resource in resourses"
+            >
+                <div
+                    class="country-image"
+                    :style="{ backgroundImage: `url(${resource.attrs.image.url})` }"
+                ></div>
+                <p>{{ resource.local.title }}</p>
             </div>
         </div>
 
@@ -116,12 +90,19 @@ onMounted(() => {
         padding: 10px;
         box-shadow: rgba(0, 0, 0, 0.25) 0px 5px 15px;
         margin: 10px 0;
+        margin-left: 10px;
+
+        @include ar {
+            margin-right: 10px;
+        }
 
         .country-image {
             width: 180px;
             height: 180px;
-            background: url("#{$imagesPath}/kingdom-of-saudi-arabia.png") no-repeat center center;
+            background-repeat: no-repeat;
+            background-position: center center;
             background-size: contain;
+
         }
 
         p {

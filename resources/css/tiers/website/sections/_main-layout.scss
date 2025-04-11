@@ -8,8 +8,6 @@
 		left: 0;
 		right: 0;
 		margin: auto;
-		width: 100%;
-		height: 100%;
 		.responsive {
 			@include max-screen(1043px) {
 				width: 75%;
@@ -111,32 +109,6 @@
 				display: block;
 			}
 		}
-
-		// .socials {
-		//     position: relative;
-		//     display: flex;
-		//     flex-direction: row;
-		//     gap: 5px;
-		//     height: 100px;
-
-		//     > a {
-		//         flex: auto;
-		//         position: relative;
-		//         display: flex;
-		//         flex-direction: row;
-		//         justify-content: center;
-		//         align-items: center;
-		//         text-decoration: none;
-		//         color: $gray-5;
-		//         @include font-size(1);
-		//         transition: all 0.25s ease;
-
-		//         &:hover {
-		//             color: $primary;
-		//             scale: 1.2;
-		//         }
-		//     }
-		// }
 	}
 	.body-wrapper {
 		position: relative;

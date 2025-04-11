@@ -152,9 +152,13 @@
 				}
 				.title {
 					color: $primary;
-					font-size: 1.45rem;
+					font-size: 1.3rem;
 					font-weight: 600;
 					margin: 6px 0;
+					white-space: nowrap;
+					overflow: hidden;
+					text-overflow: ellipsis;
+					width: 97%;
 				}
 				span {
 					font-size: 15px;
@@ -163,6 +167,10 @@
 					font-size: 1.3rem;
 					font-weight: 300;
 					color: $primary;
+					display: -webkit-box;
+					-webkit-box-orient: vertical;
+					-webkit-line-clamp: 2;
+					overflow: hidden;
 				}
 			}
 		}
