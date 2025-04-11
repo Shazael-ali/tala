@@ -3,6 +3,7 @@ import { translate } from "@/lib/metadata";
 import { ref, onMounted, onBeforeUnmount } from "vue";
 
 interface CounterItem {
+    title: string
     value: string;
     image: string;
     className: string;
@@ -19,18 +20,19 @@ type Props = {
 
 const { content } = defineProps<Props>();
 
-// Convert the object to an array for easier iteration
+
 const counterItems = [
     content.projectCompleted,
     content.satisfiedClient,
     content.planted
 ];
+console.log(counterItems);
 
 const displayValues = ref<number[]>(counterItems.map(item => 0)); // Initialize display values
 
 let observer: IntersectionObserver | null = null;
 
-// Counting animation function
+
 const startCounting = (index: number, targetValue: number) => {
     let currentValue = 0;
     const duration = 2000; // 2 seconds
@@ -45,7 +47,7 @@ const startCounting = (index: number, targetValue: number) => {
     requestAnimationFrame(animate);
 };
 
-// Observer setup function
+
 const setupObserver = () => {
     observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -60,7 +62,7 @@ const setupObserver = () => {
         });
     }, { threshold: 0.5 });
 
-    // Observe each counter element
+
     document.querySelectorAll(".counter-value").forEach((el) => observer?.observe(el));
 };
 
@@ -84,7 +86,7 @@ onBeforeUnmount(() => observer?.disconnect());
                     class="counter-value"
                     data-index="0"
                 >+{{ displayValues[0] }}{{ translate('k') }}</h1>
-                <p>Projects Completed</p>
+                <p>{{ content.projectCompleted.title }}</p>
             </div>
         </div>
 
@@ -95,7 +97,7 @@ onBeforeUnmount(() => observer?.disconnect());
                     class="counter-value"
                     data-index="1"
                 >+{{ displayValues[1] }}{{ translate('k') }}</h1>
-                <p>Satisfied Clients</p>
+                <p>{{ content.satisfiedClient.title }}</p>
             </div>
             <div class="counter-image">
                 <img
@@ -120,7 +122,7 @@ onBeforeUnmount(() => observer?.disconnect());
                     class="counter-value"
                     data-index="2"
                 >+{{ displayValues[2] }}{{ translate('k') }}</h1>
-                <p>Trees Planted</p>
+                <p>{{ content.planted.title }}</p>
             </div>
         </div>
     </div>

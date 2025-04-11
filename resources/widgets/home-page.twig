@@ -45,18 +45,21 @@
 </div>
 {% set counterData = {
     'projectCompleted': {
+        title:content.local.projectCompletedTitle,
         value: content.attrs.projectCompleted,
         image: content.attrs.projectCompletedImage.url,
         className: 'completed',
         alt: 'Projects completed'
     },
     'satisfiedClient': {
+        title:content.local.satisfiedTitle,
         value: content.attrs.satisfied,
         image: content.attrs.satisfiedImage.url,
         className: 'satisfiedClient',
         alt: 'Satisfied clients'
     },
     'planted': {
+        title:content.local.plantedTitle,
         value: content.attrs.planted,
         image: content.attrs.plantedImage.url,
         className: 'planted',
