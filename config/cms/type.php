@@ -17,7 +17,6 @@ return [
         'name' => 'partners',
         'label' => 'Partners',
     ],
-
     [
         'name' => 'default',
         'label' => 'Contents',

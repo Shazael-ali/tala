@@ -17,5 +17,9 @@ return [
     'Partners'=> 'الشركاء',
     'k'=>'ك',
     'Our Project'=>'مشاريعنا',
-    'Our Trees'=> 'أشجارنا'
+    'Our Trees'=> 'أشجارنا',
+    'Under development'=> 'قيد التطوير',
+    'Pending' => 'قيد الانتظار',
+    'Completed'=> ''
+
 ];

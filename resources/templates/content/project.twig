@@ -1,0 +1,67 @@
+{# <div class='container '>
+	<div class="inner-project">
+
+		<div class="img-container">
+			<img src="/images/svg/test.png" alt="">
+		</div>
+
+
+		<div class="content">
+			<div class='cons'></div>
+		</div>
+	</div>
+</div> #}
+<section class='inner-project'>
+	<div class="container my-5">
+		<div class="row">
+			<div class="col-md-12 col-lg-6 mb-5">
+				<div class="img-container">
+					<img src="/images/svg/test.png" alt="">
+				</div>
+
+			</div>
+			<div class="col-md-12 col-lg-6 mb-5 ">
+				<div class="cons">
+					<h1 class='main-title'>{{model.local.title | t}}</h1>
+					<div class="status">
+						{% if model.attrs.status == 0 %}
+							<div class="status-container">
+								<div class="button button-active"></div>
+								<span>{{'Under development' | t}}</span>
+							</div>
+
+						{% elseif  model.attrs.status == 1 %}
+							<div class="status-container">
+								<div class="button button-pending"></div>
+								<span>{{'Pending' | t}}</span>
+							</div>
+						{% elseif  model.attrs.status == 2 %}
+							<div class="status-container">
+								<div class="button button-Completed"></div>
+								<span>{{'Completed' | t}}</span>
+							</div>
+						{% endif %}
+
+
+					</div>
+					<p class="description">
+						{{ model.local.excerpt | t }}
+					</p>
+					{% if  model.local.location  | t  %}
+						<div class="location">
+							<div>
+								<svg width="17" height="22" viewbox="0 0 17 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<path d="M8.49973 0.928589C10.7162 0.928589 12.8419 1.80907 14.4091 3.37634C15.9764 4.94361 16.8569 7.06928 16.8569 9.28573C16.8569 12.8172 14.3754 16.6657 9.47687 20.8726C9.20449 21.1066 8.85721 21.2351 8.49812 21.2348C8.13904 21.2345 7.79198 21.1053 7.52001 20.8709L7.19601 20.5897C2.51429 16.4926 0.142578 12.7383 0.142578 9.28573C0.142578 7.06928 1.02306 4.94361 2.59033 3.37634C4.1576 1.80907 6.28327 0.928589 8.49973 0.928589ZM8.49973 2.2143C6.62426 2.2143 4.82562 2.95933 3.49947 4.28548C2.17332 5.61163 1.42829 7.41027 1.42829 9.28573C1.42829 12.2874 3.61229 15.746 8.0403 19.6203L8.36001 19.8972C8.39888 19.9306 8.44845 19.949 8.49973 19.949C8.55099 19.949 8.60057 19.9306 8.63944 19.8972C13.2817 15.9097 15.5712 12.3586 15.5712 9.28573C15.5712 8.3571 15.3882 7.43756 15.0329 6.57961C14.6775 5.72167 14.1566 4.94212 13.5 4.28548C12.8433 3.62883 12.0638 3.10796 11.2058 2.75258C10.3479 2.39721 9.42836 2.2143 8.49973 2.2143ZM8.49973 6.07145C9.35221 6.07145 10.1698 6.41009 10.7726 7.01289C11.3754 7.61568 11.714 8.43325 11.714 9.28573C11.714 10.1382 11.3754 10.9558 10.7726 11.5586C10.1698 12.1614 9.35221 12.5 8.49973 12.5C7.64724 12.5 6.82968 12.1614 6.22688 11.5586C5.62408 10.9558 5.28544 10.1382 5.28544 9.28573C5.28544 8.43325 5.62408 7.61568 6.22688 7.01289C6.82968 6.41009 7.64724 6.07145 8.49973 6.07145ZM8.49973 7.35716C7.98824 7.35716 7.4977 7.56035 7.13602 7.92203C6.77434 8.2837 6.57115 8.77424 6.57115 9.28573C6.57115 9.79722 6.77434 10.2878 7.13602 10.6494C7.4977 11.0111 7.98824 11.2143 8.49973 11.2143C9.01121 11.2143 9.50175 11.0111 9.86343 10.6494C10.2251 10.2878 10.4283 9.79722 10.4283 9.28573C10.4283 8.77424 10.2251 8.2837 9.86343 7.92203C9.50175 7.56035 9.01121 7.35716 8.49973 7.35716Z" fill="#1E453A"/>
+								</svg>
+							</div>
+							<div>
+								{{ model.local.location  | t }}
+							</div>
+
+						</div>
+					{% endif %}
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

@@ -52,10 +52,13 @@
 		display: flex;
 		flex-direction: column;
 		.container {
-			@include min-screen(1400px) {
-				max-width: 1700px;
+			@include min-screen(1720px) {
+				max-width: 1700px !important;
 			}
 		}
+		// @include min-screen(1400px) {
+		// 	max-width: 1700px;
+		// }
 	}
 	*::selection {
 		background: darken($primary, 10%);
