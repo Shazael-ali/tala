@@ -7,7 +7,7 @@ return [
     'About Us' => 'من نحن',
     'Tree Species' => 'أنواع الأشجار',
     'Projects' => 'المشاريع',
-    'Insights' => 'رأي',
+    'Insights' => 'تحليلات',
     'Contact Us' => 'تواصل معنا',
     'pages' => 'الصفحات',
     'Reach Us' => 'تواصل معنا',
@@ -15,11 +15,11 @@ return [
     'Mission'=>'المهام',
     'Vision'=> 'رؤية',
     'Partners'=> 'الشركاء',
-    'k'=>'ك',
+    'k'=>'k',
     'Our Project'=>'مشاريعنا',
     'Our Trees'=> 'أشجارنا',
     'Under development'=> 'قيد التطوير',
     'Pending' => 'قيد الانتظار',
-    'Completed'=> ''
+    'Completed'=> 'اكتمل'
 
 ];

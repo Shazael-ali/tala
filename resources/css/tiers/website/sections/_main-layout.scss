@@ -61,12 +61,11 @@
 				font-weight: 500;
 
 				&:hover {
-					color: $info;
+					color: $lightgreen;
 				}
 
 				&.active {
-					color: $info;
-					background: white;
+					color: $lightgreen;
 				}
 			}
 		}
