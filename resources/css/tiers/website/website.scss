@@ -3,7 +3,9 @@
 @layer layout {
 	@import "sections/home-layout";
 	@import "sections/main-layout";
-	@import "sections/content-real-estate";
 	@import "sections/_common";
 	@import "sections/home/project";
+	@import "sections/about-layout";
+	@import "sections/project/inner-project";
+	@import "sections/project/main-project";
 }

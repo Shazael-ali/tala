@@ -1,5 +1,5 @@
 {{ "Home" | title }}
 {{ seo('home-' ~ language(), this.title, "", [], true) }}
-
+{{ 'header-top'| bodyClass }}
 {{ use('app/widgets/HomeSection') }}
 {{ home_section_widget() }}

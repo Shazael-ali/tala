@@ -11,7 +11,7 @@
 				margin: 2rem 0;
 			}
 			.title {
-				font-size: 52px;
+				font-size: 65px;
 				font-weight: 700;
 				color: $primary;
 				line-height: 64px;
@@ -21,7 +21,7 @@
 			}
 			p {
 				margin-top: 20px;
-				font-size: 29px;
+				font-size: 32px;
 			}
 		}
 	}
@@ -29,9 +29,12 @@
 	.image {
 		width: 100%;
 		position: relative;
+		@include xs() {
+			margin-top: 5rem;
+		}
 		img {
 			width: 100%;
-			height: 658px;
+			height: auto;
 			@include max-screen(1385px) {
 				height: 582px;
 			}
@@ -41,7 +44,11 @@
 			@include max-screen(990px) {
 				height: 675px;
 			}
-			@include max-screen(790px) {
+			@include max-screen(760px) {
+				height: 550px;
+			}
+
+			@include max-screen(500px) {
 				height: 405px;
 			}
 			// @include max-screen(726px) {
@@ -125,7 +132,6 @@
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
 		gap: 16px;
-		padding: 16px;
 		@include max-screen(1190px) {
 			grid-template-columns: repeat(2, 1fr);
 		}
@@ -140,8 +146,9 @@
 				text-decoration: none;
 				.images {
 					width: 100%;
-					// height: 12rem;
-					height: auto;
+					height: 256px;
+					border: 1px solid lightgrey;
+					border-radius: 15px;
 					position: relative;
 
 					img {

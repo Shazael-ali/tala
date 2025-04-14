@@ -47,7 +47,7 @@ onMounted(() => {
 <template>
     <div
         ref="swiperEl"
-        class="swiper my-5"
+        class="swiper resources-swiper my-5"
     >
         <div class="swiper-wrapper">
             <div
@@ -73,7 +73,7 @@ onMounted(() => {
 @import 'swiper/css/effect-fade';
 @import 'swiper/css/scrollbar';
 
-.swiper {
+.resources-swiper {
     width: 100%;
     height: 250px;
 

@@ -10,21 +10,14 @@ return [
         'label' => 'Project',
     ],
     [
-        'name' => 'events',
-        'label' => 'Events',
+        'name' => 'testimonials',
+        'label' => 'Testimonials',
     ],
     [
-        'name' => 'services',
-        'label' => 'Services',
+        'name' => 'partners',
+        'label' => 'Partners',
     ],
-    [
-        'name' => 'products',
-        'label' => 'Products',
-    ],
-    [
-        'name' => 'websites',
-        'label' => 'Websites',
-    ],
+
     [
         'name' => 'default',
         'label' => 'Contents',

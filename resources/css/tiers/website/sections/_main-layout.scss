@@ -2,12 +2,6 @@
 
 .main-layout {
 	.header-wrapper {
-		position: absolute;
-		top: 0;
-		z-index: 3;
-		left: 0;
-		right: 0;
-		margin: auto;
 		.responsive {
 			@include max-screen(1043px) {
 				width: 75%;
@@ -110,6 +104,16 @@
 			}
 		}
 	}
+	&.header-top {
+		.header-wrapper {
+			position: absolute;
+			top: 0;
+			z-index: 3;
+			left: 0;
+			right: 0;
+			margin: auto;
+		}
+	}
 	.body-wrapper {
 		position: relative;
 		z-index: 2;
@@ -117,10 +121,10 @@
 	}
 	.footer-wrapper {
 		z-index: 3;
-		margin-top: auto;
 		min-height: 50px;
 		background: $primary;
 		user-select: none;
+		margin-top: 3rem;
 
 		.logo {
 			position: relative;

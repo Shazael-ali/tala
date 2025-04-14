@@ -1,6 +1,96 @@
-<div class="content-about">
-    <div class="title">
-        <h1>{{ model.local.title }}</h1>
-    </div>
-    {{ "content" | vue({content: model.toArray([],['local', 'categories'])}) }}
-</div>
+<section class="content-about">
+	<div class="container">
+		<div class="row my-5">
+			<div class="col-md-12 col-lg-5 d-flex flex-column justify-content-center">
+				<h1 class="main-title my-2">{{ model.local.title | t }}</h1>
+				<p class='main-font'>{{ model.local.excerpt | t }}</p>
+			</div>
+
+			<div class="col-md-12 col-lg-7">
+				<div class='about-random-image'>
+					<div class='first-section'>
+						<img src="{{ model.attrs.section_one_gallery[0].url }}" alt="gallery">
+					</div>
+
+					<div class='second-section'>
+						<div><img src="{{ model.attrs.section_second_gallery[0].url }}" alt=""></div>
+						<div><img src="{{ model.attrs.section_second_gallery[1].url }}" alt=""></div>
+					</div>
+
+					<div class='third-section'>
+						<div><img src="{{ model.attrs.section_third_gallery[0].url }}" alt=""></div>
+						<div><img src="{{ model.attrs.section_third_gallery[1].url }}" alt=""></div>
+						<div><img src="{{ model.attrs.section_third_gallery[2].url }}" alt=""></div>
+					</div>
+
+					<div class='fourth-section'>
+						<div><img src="{{ model.attrs.section_fourth_gallery[0].url }}" alt=""></div>
+						<div><img src="{{ model.attrs.section_fourth_gallery[1].url }}" alt=""></div>
+					</div>
+
+					<div class='fifth-section'>
+						<img src="{{ model.attrs.section_one_gallery[1].url }}" alt="gallery">
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="container">
+		<div class="row">
+			<div class="col-md-12">
+				<h1 class="main-title text-center my-2">
+					{{ model.local.attrs.title | t }}
+				</h1>
+			</div>
+		</div>
+
+		<div class="row my-5">
+			<div class="col-md-12">
+				<div class="MVV">
+					{% for principle in model.local.attrs.CorePrinciples %}
+						<div class='main-about-layout'>
+							<div class='image mb-3'>
+								<img src="{{ principle.image.url }}" alt="mission icon">
+							</div>
+							<div class="cons">
+								<h2 class='title'>{{ principle.title | t }}</h2>
+								<p class='description'>{{ principle.description | t }}</p>
+							</div>
+						</div>
+					{% endfor %}
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="container">
+		<div class="row">
+
+			<div class="col-md-12">
+				<h2 class="main-title my-2 text-center">{{ model.local.attrs.testimonialsTitle | t }}</h2>
+			</div>
+		</div>
+		<div class="row my-2">
+			{% contents type="testimonials" sort="position" %}
+			{{ 'Testimonials' | vue({ testimonials: contents | map((content) => content.toArray([],['local'])) }) }}
+			{% endcontents %}
+		</div>
+	</div>
+
+	<div class="container">
+		<div class="row">
+			<div class="col-md-12">
+				<h2 class="main-title my-2 text-center">{{ model.local.attrs.partnersTitle | t }}</h2>
+				<p class='main-font text-center my-2'>{{ model.local.attrs.partnersDetails | t }}</p>
+			</div>
+		</div>
+		<div class="row my-2">
+			{% contents type="partners" sort="position" %}
+			{{ 'partners' | vue({ partners: contents | map((contents) => contents.toArray([], ['local'])) }) }}
+			{% endcontents %}
+		</div>
+	</div>
+</section>

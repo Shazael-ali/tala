@@ -145,6 +145,10 @@ onBeforeUnmount(() => observer?.disconnect());
     .completed {
         .counter-image {
             margin-top: 9rem;
+
+            @include xs() {
+                margin-top: 4rem;
+            }
         }
 
     }
@@ -152,6 +156,10 @@ onBeforeUnmount(() => observer?.disconnect());
     .planted {
         .counter-image {
             margin-top: 5rem;
+
+            @include xs {
+                margin-top: 2rem;
+            }
         }
     }
 
@@ -168,18 +176,29 @@ onBeforeUnmount(() => observer?.disconnect());
         &-completed {
             height: 183px;
             margin: 10px 0px;
+
+            @include xs() {
+                height: 135px;
+            }
         }
 
         &-satisfied {
             height: 267px;
             margin: 10px 0;
+
+            @include xs() {
+                height: 167px;
+            }
         }
 
         &-planted {
             height: 9rem;
             margin: 10px 0;
-        }
 
+            @include xs() {
+                height: 7rem;
+            }
+        }
 
         h1 {
             font-weight: 700;

@@ -17,7 +17,7 @@ class HomeSection extends Widget
 
         $content = Content::find()->where(['type' => 'default.home', 'status' => ContentStatus::ACTIVE->value])->one();
         $resources = Content::find()->where(['type'=> 'resources','status'=>ContentStatus::ACTIVE->value])->all();
-        $projects = Content::find()->where(['type'=>'project', 'status' => ContentStatus::ACTIVE->value])->limit(3)->all();
+        $projects = Content::find()->where(['type'=>'project', 'status' => ContentStatus::ACTIVE->value])->all();
 
         if ($content) {
             return $this->render("home-page.twig", ['content' => $content,'resources'=> array_map(fn($resources) => $resources->toArray([], ['local']), $resources) , 'projects'=> $projects]);

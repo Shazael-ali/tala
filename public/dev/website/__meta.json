@@ -79,8 +79,8 @@
     "file": "chunk/m2325849844afc048.l0sNRNKZ.js",
     "name": "m2325849844afc048"
   },
-  "_m367f74816dadaad6.liKSJ1rG.js": {
-    "file": "chunk/m367f74816dadaad6.liKSJ1rG.js",
+  "_m367f74816dadaad6.D8j5X2bX.js": {
+    "file": "chunk/m367f74816dadaad6.D8j5X2bX.js",
     "name": "m367f74816dadaad6"
   },
   "_m42ac71b54805d852.BwwNdLp0.js": {
@@ -209,6 +209,23 @@
       "_metadata.D5P5m5hd.js"
     ]
   },
+  "resources/js/tiers/website/startup/Testimonials.ts": {
+    "file": "apps/testimonials.DydCa33V.js",
+    "name": "website_testimonials",
+    "src": "resources/js/tiers/website/startup/Testimonials.ts",
+    "isEntry": true,
+    "imports": [
+      "_app.9rZRNIeD.js",
+      "_m367f74816dadaad6.D8j5X2bX.js",
+      "_mfe0bafd0e8f400a4.CkswT8NY.js",
+      "_m1acc306cb73853cd.wWmbemV9.js",
+      "__plugin-vue_export-helper.DlAUqK2U.js",
+      "_ma81f66c6d5f22377.CkBv0QqE.js",
+      "_me14e0fa4315d653a.BBFwHQ0R.js",
+      "_mab48980fd978ea77.Cow_pXkh.js",
+      "_m1e1f7d2091f136d9.COVnWmWf.js"
+    ]
+  },
   "resources/js/tiers/website/startup/Toogle.ts": {
     "file": "apps/toogle.oR0B7T-Z.js",
     "name": "website_toogle",
@@ -230,13 +247,30 @@
     ]
   },
   "resources/js/tiers/website/startup/ourResourse.ts": {
-    "file": "apps/ourresourse.D-uOYZuG.js",
+    "file": "apps/ourresourse.tihyxKn2.js",
     "name": "website_ourresourse",
     "src": "resources/js/tiers/website/startup/ourResourse.ts",
     "isEntry": true,
     "imports": [
       "_app.9rZRNIeD.js",
-      "_m367f74816dadaad6.liKSJ1rG.js",
+      "_m367f74816dadaad6.D8j5X2bX.js",
+      "_mfe0bafd0e8f400a4.CkswT8NY.js",
+      "_m1acc306cb73853cd.wWmbemV9.js",
+      "__plugin-vue_export-helper.DlAUqK2U.js",
+      "_ma81f66c6d5f22377.CkBv0QqE.js",
+      "_me14e0fa4315d653a.BBFwHQ0R.js",
+      "_mab48980fd978ea77.Cow_pXkh.js",
+      "_m1e1f7d2091f136d9.COVnWmWf.js"
+    ]
+  },
+  "resources/js/tiers/website/startup/partners.ts": {
+    "file": "apps/partners.Dceoj56J.js",
+    "name": "website_partners",
+    "src": "resources/js/tiers/website/startup/partners.ts",
+    "isEntry": true,
+    "imports": [
+      "_app.9rZRNIeD.js",
+      "_m367f74816dadaad6.D8j5X2bX.js",
       "_mfe0bafd0e8f400a4.CkswT8NY.js",
       "_m1acc306cb73853cd.wWmbemV9.js",
       "__plugin-vue_export-helper.DlAUqK2U.js",
