@@ -20,9 +20,6 @@ $setting->local()->field("CorePrinciples")->label("CorePrinciples")->type("repea
     ]
 ]);
 $setting->local()->field("testimonialsTitle")->label("testimonials Title ")->type("string");
-$setting->local()->field("testimonialsDetails")->label("testimonials Details ")->type('text')->prop('rows', 8);
-$setting->local()->field("testimonialsAuthor")->label("testimonials Author ")->type("string");
-
 $setting->local()->field("partnersTitle")->label("Partners Title ")->type("string");
 $setting->local()->field("partnersDetails")->label("Partners Details ")->type('text')->prop('rows', 8);
 

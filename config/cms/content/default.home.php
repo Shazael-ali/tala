@@ -29,11 +29,7 @@ $setting->col3()->field("plantedImage")->label("Image")->type("image")->prop("ac
 
 
 $setting->local()->field("resources")->label("Title resources")->type("string");
-
 $setting->local()->field("featuredProjects")->label("Title featured Projects")->type("string");
-
-
-
 
 
 return $setting();
