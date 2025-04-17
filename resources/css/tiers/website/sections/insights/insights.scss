@@ -1,0 +1,52 @@
+.insights-section {
+	a {
+		&:hover {
+			transform: scale(1.02);
+		}
+		text-decoration: none;
+		.insight-container {
+			box-shadow: rgba(0, 0, 0, 0.25) 0px 5px 15px;
+			border-radius: 25px;
+			display: flex;
+			gap: 8rem;
+			padding: 2rem;
+			@include max-screen(990px) {
+				flex-direction: column-reverse;
+				gap: 2rem;
+			}
+
+			.content {
+				.title {
+					margin-top: 9px;
+				}
+				.desc {
+					margin-top: 21px;
+					display: -webkit-box;
+					-webkit-box-orient: vertical;
+					-webkit-line-clamp: 2;
+					overflow: hidden;
+					height: 54px;
+				}
+			}
+
+			.image {
+				width: 205px;
+				height: 124px;
+				@include max-screen(990px) {
+					width: 100%;
+					height: 190px;
+				}
+
+				img {
+					width: 205px;
+					height: 124px;
+					border-radius: 20px;
+					@include max-screen(990px) {
+						width: 100%;
+						height: 100%;
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,17 @@
+<section class='inner-insights'>
+	<div class="container">
+		<div class="image">
+			<img src="{{ model.attrs.image.url }}" alt="insights image">
+		</div>
+	</div>
+	<div class="container container-editor ">
+
+		<h1 class="title ">{{model.local.title}}</h1>
+		<div class='my-3'>{{model.local.excerpt}}</div>
+		<web-view blocks="{{ {content: model.local.blocks , showMore: model.attrs.showMore} | json }}" class="content-view"></web-view>
+
+
+	</div>
+
+
+</section>

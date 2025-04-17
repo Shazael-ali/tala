@@ -23,6 +23,14 @@ class ContentController extends ActiveController
                 }
             ];
         } else if (in_array($action->id, ['create', 'update'])) {
+            // ContentLocal::listen([
+            //     ContentLocal::EVENT_BEFORE_INSERT => function ($event) {
+            //         $this->beforeSave($event->sender);
+            //     },
+            //     ContentLocal::EVENT_BEFORE_UPDATE => function ($event) {
+            //         $this->beforeSave($event->sender);
+            //     },
+            // ]);
             $this->modelClass::listen([
                 $this->modelClass::EVENT_AFTER_INSERT => function ($event) {
                     $this->afterSave($event->sender);
@@ -34,6 +42,11 @@ class ContentController extends ActiveController
         }
         return parent::beforeAction($action);
     }
+
+    // protected function beforeSave(ContentLocal $content){
+    //     $content->blocks = mb_convert_encoding($content->blocks, "UTF-8");
+    //     $content->plain_text = mb_convert_encoding($content->plain_text, "UTF-8");
+    // }
 
     protected function afterSave(Content $content)
     {

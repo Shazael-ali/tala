@@ -1,0 +1,32 @@
+{% content "cms.contents.default.insights" %}
+{{ this.render('@resources/templates/common/_title-section.twig',{ 'title': content.local.title, subtitle: content.local.subTitle })  | raw }}
+{% endcontent %}
+
+{% contents type="insights" sort="position" %}
+{% for content in contents %}
+	<section class='insights-section mt-4 mb-2'>
+		<div class="container">
+			<div class="row">
+				<div class="col-md-12">
+					<a href="{{ content.url }}">
+						<div class="insight-container">
+							<div class="content">
+								<h4 class="title">{{content.local.title}}</h4>
+
+								<div class="desc">{{content.local.excerpt}}</div>
+							</div>
+							<div class="image">
+								<img src="{{ content.attrs.image.url }}" alt="insights">
+							</div>
+						</div>
+
+					</a>
+
+				</div>
+			</div>
+		</div>
+
+	</section>
+
+{% endfor %}
+{% endcontents %}

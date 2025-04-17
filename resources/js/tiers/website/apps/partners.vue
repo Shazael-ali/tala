@@ -7,7 +7,7 @@ import 'swiper/css/navigation';
 import 'swiper/css/effect-fade'; // Needed for fade effect
 
 const swiperInstance = ref<Swiper | null>(null);
-const swiperEl = ref<HTMLElement | null>(null);
+const swiperp = ref<HTMLElement | null>(null);
 
 type Props = {
     partners: any[];
@@ -18,11 +18,11 @@ console.log(partners);
 
 
 onMounted(() => {
-    if (swiperEl.value) {
-        swiperInstance.value = new Swiper(swiperEl.value, {
+    if (swiperp.value) {
+        swiperInstance.value = new Swiper(swiperp.value, {
             modules: [Navigation, Autoplay],
             slidesPerView: 6,
-            spaceBetween: 10,
+            spaceBetween: 5,
             autoplay: true,
             loop: true,
             speed: 200,
@@ -46,7 +46,7 @@ onMounted(() => {
 
 <template>
     <div
-        ref="swiperEl"
+        ref="swiperp"
         class="swiper resources-swiper my-5"
     >
         <div class="swiper-wrapper">

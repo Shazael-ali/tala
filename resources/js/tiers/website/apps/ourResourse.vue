@@ -22,7 +22,7 @@ onMounted(() => {
         swiperInstance.value = new Swiper(swiperEl.value, {
             modules: [Navigation, Autoplay],
             slidesPerView: 6, // Start with 1 for fade effect
-            spaceBetween: 10,
+            spaceBetween: 5,
             autoplay: true,
             loop: true,
             speed: 200,

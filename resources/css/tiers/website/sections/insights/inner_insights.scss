@@ -1,0 +1,27 @@
+.inner-insights {
+	padding: 2rem 4rem;
+	@include xs {
+		padding: 0;
+		margin-top: 3rem;
+	}
+	.image {
+		width: 100%;
+		height: 615px;
+		border: 1px solid $gray;
+		border-radius: 20px;
+		@include max-screen(990px) {
+			height: 250px;
+		}
+		img {
+			width: 100%;
+			height: 100%;
+			border-radius: 20px;
+		}
+	}
+	.container-editor {
+		margin-top: 3rem;
+		@include xs {
+			margin: 2rem 0;
+		}
+	}
+}

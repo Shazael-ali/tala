@@ -1,0 +1,14 @@
+{{ this.render('@resources/templates/common/_title-section.twig',{ 'title': model.local.title, subtitle: model.local.subTitle })  | raw }}
+
+<div class="container">
+	{% if  model.local.Title  %}
+		<h2 class='common-subtitle mt-5 mb-3 text-center'>{{ model.local.Title | t}}</h2>
+	{% endif %}
+
+	<p class='main-p text-center'>Need expert advice on trees and landscaping? We're here to help—let’s bring your green vision to life!</p>
+	<div class="my-5">
+		<div class="contact-info"></div>
+	</div>
+
+
+</div>

@@ -6,6 +6,8 @@
 		<h2 class='title'>{{title | t}}</h2>
 	</div>
 
-	<h3 class='common-subtitle'>{{ subtitle | t}}</h3>
+	{% if subtitle  %}
+		<h3 class='common-subtitle'>{{ subtitle | t}}</h3>
+	{% endif %}
 
 </div>
