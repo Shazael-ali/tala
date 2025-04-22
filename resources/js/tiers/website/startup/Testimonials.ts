@@ -1,7 +1,7 @@
 /**
  * Testimonials.vue Startup File
  *
- * @project Startup
+ * @project Tala
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
  * @since Friday, April 11, 2025 at 03:04 PM GMT+3

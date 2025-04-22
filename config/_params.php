@@ -7,8 +7,11 @@ return function () {
         'expire' => YII_EXPIRATION,
         'cms_type' => require __DIR__ . '/cms/type.php',
         'languages' => array_map(fn($code) => ['value' => $code, 'label' => languageName($code)], explode(",",env("APP_LANGUAGES"))),
-        'senderEmail' => env('EMAIL_SYSTEM_RECEIVE'),
+        'senderEmail' => env('EMAIL_SYSTEM_SENDER'),
         'senderName' => env('EMAIL_SENDER_NAME'),
+        'receiveEmail' => env('EMAIL_RECEIVER'),
+        'receiveName' => env('EMAIL_RECEIVE_NAME'),
+        'captchaSecretKey' => env('RECAPTCHA_SECRETE_KEY'),
         'menu.depth' => 4,
     ];
 };

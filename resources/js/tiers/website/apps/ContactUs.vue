@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onUnmounted, onMounted } from 'vue';
+import { onUnmounted, onMounted, nextTick } from 'vue';
 import { ContactForm } from '../../../forms/contact-form';
 import StringInput from '@/modules/form/components/StringInput.vue';
 import TextInput from '@/modules/form/components/TextInput.vue';
@@ -7,12 +7,29 @@ import Button from '@/modules/bootstrap/components/Button.vue';
 import { createModel } from '@/modules/form/hooks/model';
 import RecaptchaInput from '@/modules/form/components/RecaptchaInput.vue';
 import { translate } from "@/lib/metadata";
+import { api } from '@/lib/api';
+import { successToast } from '../../../modules/bootstrap/lib/toast';
 
 
 const [model, newModel, destroyModel] = createModel<ContactForm>(ContactForm);
 const sendEmail = () => {
+    model.value?.validate().then((valid) => {
+        if (valid) {
+            const data = { ...model.value?.data };
+            api().post('/form/contact-form', { 'data': data }).then((res) => {
+                successToast('Thank you. Your Email Has Been Sent!');
+                destroyModel();
+                nextTick(() => {
+                    newModel();
+                })
+            });
+        }
+    });
 
 }
+
+
+
 onUnmounted(() => {
     destroyModel();
 })
@@ -51,7 +68,7 @@ onMounted(() => {
                 :placeholder="model.message.label"
             >
             </TextInput>
-            <RecaptchaInput :field="model.recaptcha">
+            <RecaptchaInput :field="model.recap">
             </RecaptchaInput>
             <div class="feet">
                 <Button

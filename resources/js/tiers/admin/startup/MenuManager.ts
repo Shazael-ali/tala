@@ -1,7 +1,7 @@
 /**
  * MenuManager.vue Startup File
  *
- * @project Startup
+ * @project Tala
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
  * @since Tuesday, April 8, 2025 at 11:31 AM GMT+3

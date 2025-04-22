@@ -32,11 +32,11 @@ export class ContactForm extends Model {
 			this.initData?.message ?? "",
 		)
 	}
-	get recaptcha(): Field {
+	get recap(): Field {
 		return this.field(
 			"recap",
 			translate("Recaptcha"),
-			this.initData?.recaptcha ?? "",
+			this.initData?.recap ?? "",
 		)
 	}
 	get rules(): any[] {

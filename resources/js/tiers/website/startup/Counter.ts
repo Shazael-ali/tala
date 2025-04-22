@@ -1,7 +1,7 @@
 /**
  * Counter.vue Startup File
  *
- * @project Startup
+ * @project Tala
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
  * @since Wednesday, April 9, 2025 at 04:34 PM GMT+3

@@ -1,7 +1,7 @@
 /**
  * MenuElement.vue Startup File
  *
- * @project Startup
+ * @project Tala
  * @company Codendot <https://codendot.com>
  * @author Jawdat Sobh <jawdat@codendot.com>
  * @since Tuesday, April 8, 2025 at 02:58 PM GMT+3
