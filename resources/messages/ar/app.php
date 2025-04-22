@@ -20,6 +20,14 @@ return [
     'Our Trees'=> 'أشجارنا',
     'Under development'=> 'قيد التطوير',
     'Pending' => 'قيد الانتظار',
-    'Completed'=> 'اكتمل'
+    'Completed'=> 'اكتمل',
+    'First Name' => 'الاسم الأول',
+    'Last Name' => 'اسم العائلة',
+    'Email' => 'بريد إلكتروني',
+    'Enter Your Message' =>'أدخل رسالتك',
+    'submit' => 'إرسال',
+    'Riyadh, Saudi Arabia'=>'الرياض،السعودية'
+
+
 
 ];
