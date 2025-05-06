@@ -1,0 +1,36 @@
+<section class="inner-tree">
+	<div class="container">
+		<div class="row my-5">
+
+			<div
+				class="col-md-6 tree-gallery" style="position:relative;">
+
+				{# <div class="backgroud"></div> #}
+				<img src="images/svg/backgroundGreen.svg" alt="" style='width: 60%; z-index: 1;'>
+				<div style='top: 20%;
+																										    z-index: 2;
+																										    left: 23%;
+																										    position: absolute;'>
+
+					{{ 'treeSwiper' | vue({trees:model.attrs.images}) }}
+				</div>
+
+			</div>
+			<div class=" col-md-6 details" style='margin:5rem 0'>
+
+				<div>Great Banyan</div>
+				<p>The Great Banyan, found in the Acharya Jagadish Chandra Bose Indian Botanic Garden near Kolkata, India, is a colossal specimen of Ficus benghalensis.  It's renowned for its vast canopy, supported by a multitude of aerial roots that have grown into secondary trunks, creating the illusion of a forest. 1   This iconic tree is a symbol of longevity and resilience, attracting visitors from around the world.
+				</p>
+
+
+			</div>
+
+		</div>
+		<div class="row my-5">
+			<div class="request-content">
+				<div class="form"></div>
+				<div class="details"></div>
+			</div>
+		</div>
+	</div>
+</section>

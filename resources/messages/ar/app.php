@@ -26,8 +26,8 @@ return [
     'Email' => 'بريد إلكتروني',
     'Enter Your Message' =>'أدخل رسالتك',
     'submit' => 'إرسال',
-    'Riyadh, Saudi Arabia'=>'الرياض،السعودية'
-
+    'Riyadh, Saudi Arabia'=>'الرياض،السعودية',
+    'More'=> 'المزيد',
 
 
 ];

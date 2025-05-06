@@ -22,6 +22,10 @@ return [
         'label' => 'Insights',
     ],
     [
+        'name' => 'tree-species',
+        'label' => 'Tree Species',
+    ],
+    [
         'name' => 'default',
         'label' => 'Contents',
     ],

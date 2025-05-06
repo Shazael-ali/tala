@@ -42,7 +42,7 @@
 			position: relative;
 			display: flex;
 			flex-direction: row;
-			gap: 20px;
+			gap: 26px;
 			height: 100px;
 			@include max-screen(1043px) {
 				display: none;

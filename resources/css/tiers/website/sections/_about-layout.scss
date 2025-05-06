@@ -78,7 +78,7 @@
 		display: flex;
 		justify-content: space-between;
 		margin: 0 auto;
-		flex-wrap: nowrap;
+		flex-wrap: wrap;
 		@include max-screen(900px) {
 			flex-direction: column;
 		}

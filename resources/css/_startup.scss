@@ -56,9 +56,6 @@
 				max-width: 1700px !important;
 			}
 		}
-		// @include min-screen(1400px) {
-		// 	max-width: 1700px;
-		// }
 	}
 	*::selection {
 		background: darken($primary, 10%);
