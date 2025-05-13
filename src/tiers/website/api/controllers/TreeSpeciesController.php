@@ -46,9 +46,9 @@ class TreeSpeciesController extends Controller
         //         throw new Exception('Invalid category filter format :' . $e->getMessage());
         //     }
         // }
-        // if ($keyword) {
-        //     $query->andWhere(new Expression('local.title like :keyword OR local.excerpt like :keyword OR local.plain_text like :keyword OR json_EXTRACT(json_unquote(local.attrs), \'$.model\') like :keyword OR categoriesLocal.title like :keyword', [':keyword' => "%$keyword%"]));
-        // }
+        if ($keyword) {
+            $query->andWhere(new Expression('local.title like :keyword OR local.excerpt like :keyword OR local.plain_text like :keyword OR json_EXTRACT(json_unquote(local.attrs), \'$.model\') like :keyword OR categoriesLocal.title like :keyword', [':keyword' => "%$keyword%"]));
+        }
         $query->innerJoinWith($joins, true);
         \addLog('filterSql', sql($query));
         return \createObject([

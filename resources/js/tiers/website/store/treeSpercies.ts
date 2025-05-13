@@ -1,6 +1,6 @@
 import { api } from "@/lib/api"
 import { defineStore } from "@node_modules/pinia/dist/pinia"
-import { onMounted, ref, shallowRef } from "vue"
+import { computed, onMounted, ref, shallowRef, watch } from "vue"
 import { language } from "../../../lib/metadata"
 
 interface Category {
@@ -10,37 +10,58 @@ interface Category {
 }
 
 export const usetreeSpeciesStore = defineStore("treeSpecies", () => {
-	const treeSpecies = shallowRef<Category[]>([])
+	const treeSpecies = ref<Category[]>([])
+	let categories = <Category[]>[]
 	const contents = shallowRef<any[]>([])
 	const keyword = ref<string>("")
 	const page = ref<number>(1)
 	const perPage = ref<number>(3)
 	const pages = ref<number>(0)
 	const total = ref<number>(0)
-	function getCategories() {
+	function fetchTreeSpeciesCategories() {
 		api()
 			.get("tree-species/get-all-categories")
 			.then((res: any) => {
+				// Map the categories, ensuring all required fields are present
 				treeSpecies.value = Object.values(res.data).map((category: any) => ({
 					id: category.id,
-
 					name:
 						language() == "en"
 							? category.locals[0].title
 							: category.locals[1].title,
-					parent: category.parent_id,
+					parent: category.parent_id || null,
 				}))
 			})
+			.catch((error) => {
+				console.error("Error fetching categories:", error)
+			})
 	}
-	// function getTreespecies() {
-	// 	api()
-	// 		.get("tree-species/get-trees")
-	// 		.then((res: any) => {
-	// 			console.log(res.data)
-	// 		})
-	// }
-	console.log(treeSpecies.value)
+	const nestedCategories = computed(() => {
+		const categoryMap: { [key: number]: Category & { children: Category[] } } =
+			{}
 
+		treeSpecies.value.forEach((category) => {
+			categoryMap[category.id] = { ...category, children: [] }
+		})
+
+		const rootCategories: (Category & { children: Category[] })[] = []
+
+		treeSpecies.value.forEach((category) => {
+			if (category.parent && categoryMap[category.parent]) {
+				categoryMap[category.parent].children.push(categoryMap[category.id])
+			} else {
+				rootCategories.push(categoryMap[category.id])
+			}
+		})
+
+		return rootCategories
+	})
+
+	const setKeyword = (value: string) => {
+		keyword.value = value
+		reset()
+		search()
+	}
 	let xhr: any = null
 	const search = () => {
 		if (xhr) {
@@ -78,15 +99,21 @@ export const usetreeSpeciesStore = defineStore("treeSpecies", () => {
 		}
 	}
 
+	const reset = () => {
+		contents.value = []
+		page.value = 1
+	}
 	onMounted(() => {
-		getCategories()
+		fetchTreeSpeciesCategories()
 		search()
 	})
 
 	return {
 		loadMore,
 		treeSpecies,
-		getCategories,
+		nestedCategories,
+		setKeyword,
+		fetchTreeSpeciesCategories,
 		contents,
 	}
 })

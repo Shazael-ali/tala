@@ -16,23 +16,22 @@ use yii\helpers\Html;
 </head>
 
 <body>
-    <table border="0" cellspacing="0" cellpadding="0">
-        <tr>
-            <td>
-                <img src="public/images/logo.svg" alt="">
-            </td>
-        </tr>
+    <div style='width:100%; padding:20px '>
 
-        <tr>
-            <td>
-                <?php $this->beginBody() ?>
-                <?= $content ?>
-                <?php $this->endBody() ?>
-            </td>
-        </tr>
-    </table>
+        <?php $this->beginBody() ?>
+        <?= $content ?>
+        <?php $this->endBody() ?>
+    </div>
+
+
 
 </body>
+<footer style="text-align: center; margin-top: 20px; color: #666;">
+    <p>&copy; All rights reserved, by tala <?= date('Y') ?></p>
+    <div style='margin: auto;'>
+        <img src="public/images/logo.svg" alt="">
+    </div>
+</footer>
 
 </html>
 <?php $this->endPage() ?>

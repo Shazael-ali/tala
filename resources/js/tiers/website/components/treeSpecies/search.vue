@@ -3,15 +3,19 @@ import Icon from '@/components/Icon.vue';
 import { vDebounce } from '@/directives/debounce';
 import { mdiMagnify } from '@/lib/icons';
 import { translate } from '@/lib/metadata';
+import { usetreeSpeciesStore } from '@apps/website/store/treeSpercies';
 
-
+const trees = usetreeSpeciesStore()
 
 </script>
 <template>
     <div class="findSearch">
         <div class="searchbox">
             <Icon :path="mdiMagnify" />
-            <input :placeholder="translate('Search here')">
+            <input
+                :placeholder="translate('Search here')"
+                v-debounce="trees.setKeyword"
+            >
         </div>
     </div>
 

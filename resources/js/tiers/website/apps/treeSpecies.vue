@@ -14,10 +14,7 @@ import Tree from '../components/treeSpecies/tree.vue';
             <div class="my-3">
                 <Search></Search>
             </div>
-            <div
-                class="my-4"
-                style="width: 43%;"
-            >
+            <div class="my-4 filters-container">
                 <Filter></Filter>
             </div>
 

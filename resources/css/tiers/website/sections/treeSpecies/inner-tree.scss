@@ -1,7 +1,135 @@
 .inner-tree {
-	.backgroud {
-		background-image: url("#{$imagesPath}/svg/");
-		background-size: contain;
-		background-position: center;
+	.tree-gallery {
+		position: relative;
+
+		.background {
+			width: 60%;
+			z-index: 1;
+
+			@include max-screen(1399px) {
+				width: 70%;
+			}
+			@include max-screen(1199px) {
+				width: 83%;
+			}
+			@include max-screen(991px) {
+				width: 83%;
+			}
+			@include xs {
+				width: 100%;
+			}
+		}
+		.swiperTree {
+			position: absolute;
+			top: 10%;
+			width: 100%;
+			z-index: 2;
+			left: 18%;
+			@include max-screen(992px) {
+				top: 0;
+				height: 100%;
+				right: 0;
+				left: 0;
+			}
+		}
+	}
+	.details {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		margin-top: 50px;
+		@include xs {
+			margin-top: 100px;
+		}
+		p {
+			text-align: center;
+			width: 80%;
+			margin: 3rem 0 2rem 0;
+			font-size: 18px;
+			color: $info;
+		}
+	}
+
+	.request-content {
+		margin: 10rem 0;
+		display: flex;
+		gap: 200px;
+		@include max-screen(992px) {
+			margin: 5rem 0;
+			flex-direction: column;
+		}
+		.form {
+			width: 70%;
+			margin-top: 10px;
+			@include max-screen(992px) {
+				width: 100%;
+			}
+			.tree-form {
+				input,
+				textarea {
+					height: 50px;
+
+					margin-bottom: 0.7rem;
+					border: 0;
+					background-color: $white;
+					box-shadow: rgba(0, 0, 0, 0.25) 0px 5px 15px;
+					border-radius: 15px;
+					padding: 1rem 1.5rem;
+					&::placeholder {
+						color: $primary;
+						font-size: 1.02rem;
+					}
+				}
+
+				textarea {
+					height: 200px;
+				}
+				.feet {
+					margin: 0.6rem 0;
+					button {
+						text-transform: uppercase;
+						width: 100%;
+						height: 63px;
+						padding: 0.7rem 0;
+						border-radius: 11px;
+						font-weight: 600;
+						font-size: 1.02rem;
+						&:hover {
+							background-color: $lightGreen;
+							color: $primary;
+							border: 1px solid $lightGreen;
+							box-shadow: rgba(0, 0, 0, 0.25) 0px 5px 15px;
+						}
+					}
+				}
+			}
+			.field-wrapper-phone {
+				input {
+					border-radius: 0 15px 15px 0 !important ;
+				}
+				button {
+					border-radius: 15px 0 0 15px !important ;
+					height: 50px;
+					box-shadow: rgba(0, 0, 0, 0.25) 0 5px 15px;
+					background-color: $lightgreen;
+					border: 1px solid $lightgreen;
+					color: $primary;
+				}
+			}
+		}
+		.detail {
+			p {
+				font-size: 18px;
+				color: $info;
+			}
+			.plants-image {
+				background: url("#{$imagesPath}/svg/plants.svg") no-repeat center;
+				background-size: contain;
+				object-fit: cover;
+				width: 100%;
+				height: 400px;
+			}
+		}
 	}
 }

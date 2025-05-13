@@ -22,15 +22,15 @@ onMounted(() => {
         swiperInstance.value = new Swiper(swiperTree.value, {
             modules: [Pagination, Autoplay],
             slidesPerView: 1,
-            // autoplay: true,
-            // loop: true,
-            // speed: 200,
+            autoplay: true,
+            loop: true,
+            speed: 300,
             effect: 'fade',
             fadeEffect: {
                 crossFade: true
             },
             pagination: {
-                el: '.tree-wiper-pagination',
+                el: '.tree-swiper-pagination',
                 clickable: true,
             },
 
@@ -59,6 +59,7 @@ onMounted(() => {
 
 
 
+
             </div>
         </div>
 
@@ -75,12 +76,67 @@ onMounted(() => {
 @import 'swiper/css/scrollbar';
 
 .tree-swiper {
-
-
-    .image {
-        height: 258px;
+    .swiper-slide {
+        @include max-screen(992px) {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
     }
+
+    .image {
+        height: 290px;
+
+        @include min-screen(1720px) {
+            height: 400px;
+        }
+
+        @include max-screen(992px) {
+            height: 390px;
+        }
+
+        @include max-screen(431px) {
+            height: 353px
+        }
+
+        @include max-screen(391px) {
+            height: 299px;
+        }
+
+        @include max-screen(391px) {
+            height: 299px;
+        }
+
+        img {
+            height: 100%;
+        }
+
+    }
+
+    .tree-swiper-pagination {
+        margin: 0 7rem;
+
+        @include max-screen(992px) {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .swiper-pagination-bullet {
+            background: $primary !important;
+            width: 9px;
+            height: 9px;
+
+            &-active {
+                width: 10px;
+                height: 10px;
+            }
+        }
+
+
+    }
+
 }
 </style>
-.

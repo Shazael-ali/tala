@@ -6,10 +6,9 @@ import { usetreeSpeciesStore } from '../../store/treeSpercies';
 import { language, translate } from '@/lib/metadata';
 const trees = usetreeSpeciesStore()
 
+
 </script>
 <template>
-
-
     <div
         class="trees my-5"
         v-if="trees.contents"
@@ -34,9 +33,11 @@ const trees = usetreeSpeciesStore()
                 </div>
                 <div class="images">
                     <img
-                        :src="tree.attrs.image?.url"
+                        v-if="tree.attrs?.images"
+                        :src="tree?.attrs?.images[0]?.url"
                         :alt="tree.title"
                     />
+
                 </div>
                 <div class="location">
 

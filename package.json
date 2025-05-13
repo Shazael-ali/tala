@@ -54,6 +54,7 @@
     "sortablejs-vue3": "^1.2.11",
     "swiper": "^11.2.6",
     "tinycrop": "^1.7.0",
+    "v-debounce": "^0.2.0",
     "vue": "^3.5.13",
     "vue-debounce": "^5.0.1",
     "vue-router": "^4.5.0",
