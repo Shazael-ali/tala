@@ -33,13 +33,13 @@ const closeDropdowns = (event: MouseEvent) => {
 };
 
 const selectOption = (dropdownId: number, option: { id: number; name: string }) => {
-    // Check if the option is already selected
     const exists = selectedCategories.value.find(
         (item) => item.dropdownId === dropdownId && item.option.id === option.id
     );
 
     if (!exists) {
         selectedCategories.value.push({ dropdownId, option });
+        updateSelections();
     }
     activeDropdownId.value = null;
 };
@@ -48,6 +48,50 @@ const removeElement = (dropdownId: number, optionId: number) => {
     selectedCategories.value = selectedCategories.value.filter(
         (item) => !(item.dropdownId === dropdownId && item.option.id === optionId)
     );
+    updateSelections();
+};
+
+const updateSelections = () => {
+    const groupedSelections: Record<number, number[]> = {};
+
+    // Group selected categories by dropdownId
+    selectedCategories.value.forEach((item) => {
+        if (!groupedSelections[item.dropdownId]) {
+            groupedSelections[item.dropdownId] = [];
+        }
+        groupedSelections[item.dropdownId].push(item.option.id);
+    });
+
+    const data = Object.values(groupedSelections);
+
+    if (data.some((arr) => arr.length > 0)) {
+        const categoryCombinations = combinationCategories(data);
+        console.log(categoryCombinations)
+        treeSpeciesStore.selectCombinationCategories(categoryCombinations);
+    } else {
+        treeSpeciesStore.selectCombinationCategories({});
+    }
+};
+
+const combinationCategories = (
+    selectedCats: number[][] = [],
+    index = 0,
+    arrPrev: Set<number> = new Set(),
+    arrRes: Set<number>[] = []
+) => {
+    const filteredSelectedCats = selectedCats.filter((arr) => arr.length > 0);
+    if (filteredSelectedCats.length > index) {
+        for (let i = 0; i < filteredSelectedCats[index].length; i++) {
+            const arrCom = new Set([...arrPrev, filteredSelectedCats[index][i]]);
+
+            if (index + 1 === filteredSelectedCats.length) {
+                arrRes.push(arrCom);
+            }
+            combinationCategories(filteredSelectedCats, index + 1, arrCom, arrRes);
+        }
+    }
+
+    return arrRes.map((s) => Array.from(s));
 };
 
 onMounted(() => {
@@ -84,9 +128,7 @@ onUnmounted(() => {
             class="dropdown-container"
             @click.stop
         >
-
             <div class="d-flex align-items-center gap-2">
-
                 <div
                     class="dropdown"
                     @click="toggleDropdown(dropdown.id)"
@@ -152,7 +194,6 @@ onUnmounted(() => {
         </div>
     </div>
 </template>
-
 <style lang="scss">
 @import '@scss/bootstrap';
 

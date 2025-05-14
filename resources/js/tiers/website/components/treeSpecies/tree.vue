@@ -1,85 +1,110 @@
 <script lang="ts" setup>
-import { ref, onMounted } from 'vue';
-
-
+import { ref, onMounted, watch } from 'vue';
 import { usetreeSpeciesStore } from '../../store/treeSpercies';
 import { language, translate } from '@/lib/metadata';
-const trees = usetreeSpeciesStore()
+
+const trees = usetreeSpeciesStore();
+
+const message = ref(translate("No data found !!"));
+const isDataEmpty = ref(false);
 
 
+watch(
+    [() => trees.isLoading, () => trees.contents],
+    ([isLoading, contents]) => {
+
+        if (!isLoading) {
+            isDataEmpty.value = contents.length === 0;
+        }
+
+    },
+    { immediate: true, deep: true }
+);
 </script>
+
 <template>
-    <div
-        class="trees my-5"
-        v-if="trees.contents"
-    >
-        <div
-            class="tree"
-            v-for="(tree, index) in trees.contents"
-            :key="index"
-        >
-            <a :href="tree.url">
-                <div
-                    class="title text-center"
-                    v-if='language() === "en"'
-                >
-                    {{ tree.locals[0].title }}
-                </div>
-                <div
-                    class="title text-center"
-                    v-else
-                >
-                    {{ tree.locals[1].title }}
-                </div>
-                <div class="images">
-                    <img
-                        v-if="tree.attrs?.images"
-                        :src="tree?.attrs?.images[0]?.url"
-                        :alt="tree.title"
-                    />
 
-                </div>
-                <div class="location">
 
-                </div>
-
-                <div
-                    class="description"
-                    v-if='language() === "en"'
-                >
-                    {{ tree.locals[0]?.excerpt }}
-                </div>
-                <div
-                    class="description"
-                    v-else
-                >
-                    {{ tree.locals[1]?.excerpt }}
-                </div>
-                <div class="button">
-                    <a :href="tree.url"> {{ translate("More") }} </a>
-                </div>
-
-            </a>
+    <template v-if="trees.isLoading">
+        <div class="loading text-center my-5">
+            <span
+                class="spinner-border spinner-border-sm me-2"
+                role="status"
+            ></span>
+            Loading...
         </div>
+    </template>
 
+    <template v-else>
+        <template v-if="trees.contents.length > 0">
 
-        <div
-            v-if="trees.loadMore"
-            class="text-center p-4"
-        >
-            <button
-                @click="trees.loadMore"
-                class="text-blue-600 hover:text-blue-800"
+            <div class="trees my-4">
+                <div
+                    class="tree"
+                    v-for="(tree, index) in trees.contents"
+                    :key="index"
+                >
+                    <a :href="tree.url">
+                        <div
+                            class="title text-center"
+                            v-if="language() === 'en'"
+                        >
+                            {{ tree.locals[0].title }}
+                        </div>
+                        <div
+                            class="title text-center"
+                            v-else
+                        >
+                            {{ tree.locals[1].title }}
+                        </div>
+                        <div class="images">
+                            <img
+                                v-if="tree.attrs?.images"
+                                :src="tree?.attrs?.images[0]?.url"
+                                :alt="tree.title"
+                            />
+                        </div>
+                        <div class="location"></div>
+                        <div
+                            class="description"
+                            v-if="language() === 'en'"
+                        >
+                            {{ tree.locals[0]?.excerpt }}
+                        </div>
+                        <div
+                            class="description"
+                            v-else
+                        >
+                            {{ tree.locals[1]?.excerpt }}
+                        </div>
+                        <div class="button">
+                            <a :href="tree.url"> {{ translate("More") }} </a>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            <div
+                v-if="trees.page < trees.pages"
+                class="text-center my-5"
             >
-                Load More
-            </button>
-        </div>
+                <div
+                    @click="trees.loadMore"
+                    class="load-more-button"
+                >
+                    Load More
+                </div>
+            </div>
+        </template>
 
-    </div>
-
-
+        <template v-else-if="isDataEmpty">
+            <div class="text-center my-5">
+                <h1 class="error-message">{{ message }}</h1>
+            </div>
+        </template>
+    </template>
 </template>
-<style lang='scss'>
+
+<style lang="scss">
 @import '@scss/bootstrap';
 
 .trees {
@@ -100,7 +125,6 @@ const trees = usetreeSpeciesStore()
         border-radius: 24px;
         padding: 1rem;
 
-
         a {
             text-decoration: none;
 
@@ -114,7 +138,6 @@ const trees = usetreeSpeciesStore()
                     width: 100%;
                     height: 100%;
                     border-radius: 10px;
-
                 }
             }
 
@@ -152,17 +175,42 @@ const trees = usetreeSpeciesStore()
                     text-align: center;
                     border: 1px solid $info;
                     margin: 1rem 0;
-                    padding: .5rem 0;
+                    padding: 0.5rem 0;
                     border-radius: 15px;
                     width: 100%;
                     font-weight: 600;
                     font-size: 1.02rem;
                 }
-
-
-
             }
         }
     }
+}
+
+.loading {
+    font-size: 1.2rem;
+    color: $primary;
+}
+
+.load-more-button {
+    background: $primary;
+    color: $white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 22px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: fit-content;
+    margin: 0 auto;
+
+    &:hover {
+        background: $lightGreen ;
+        color: $primary;
+        transition: all 0.3s ease-in-out;
+    }
+}
+
+.error-message {
+    color: $primary;
+    text-transform: uppercase;
 }
 </style>

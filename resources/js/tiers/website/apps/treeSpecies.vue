@@ -20,7 +20,12 @@ import Tree from '../components/treeSpecies/tree.vue';
 
         </div>
 
-        <h3 class='common-subtitle'>All species </h3>
+        <div class="subtitle">
+            <h3 class='common-subtitle'>All species </h3>
+            <div class="line"></div>
+
+        </div>
+
 
         <Tree></Tree>
     </div>

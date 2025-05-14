@@ -1,17 +1,17 @@
 .main-tree {
 	.common-section {
 		position: relative;
-		margin: 5rem 0 1rem 0;
+		margin: 5rem 0 2rem 0;
 		width: 100%;
-		height: 400px;
+		min-height: 400px;
 		display: flex;
 		flex-direction: column;
 		border-radius: 25px;
 		align-items: center;
 		background-color: $lightGreen;
 		padding: 5rem;
-		@include max-screen(944px) {
-			height: 459px;
+		@include xs {
+			padding: 2rem;
 		}
 		.img-container {
 			position: absolute;
@@ -26,12 +26,19 @@
 			@include max-screen(1400px) {
 				left: 4%;
 			}
-			@include max-screen(944px) {
-				position: absolute;
-				left: -3%;
-				top: 50px;
+			@include max-screen(1190px) {
+				left: 6%;
+				top: 23px;
 			}
 
+			@include max-screen(944px) {
+				left: 2%;
+				top: 18px;
+			}
+			@include xs {
+				left: -5%;
+				top: 1px;
+			}
 			.img {
 				background: url("#{$imagesPath}/svg/plant.svg") no-repeat center center;
 				width: 300px;
@@ -48,13 +55,34 @@
 			font-weight: 600;
 			font-size: 35px;
 			color: $primary;
-			@include xs() {
-				font-size: 32px;
+			@include max-screen(992px) {
+				text-align: center;
+			}
+			@include xs {
+				text-align: center;
+				font-size: 25px;
+				margin-top: 45px;
 			}
 		}
 		.filters-container {
 			min-width: 43%;
-			max-width: 80%;
+			max-width: 100%;
+		}
+	}
+	.subtitle {
+		display: flex;
+		align-items: center;
+		gap: 2px;
+		.common-subtitle {
+			font-weight: 400;
+			font-size: 18px;
+			color: $info;
+			padding: 0 0.5rem 0 1rem;
+		}
+		.line {
+			width: 70px;
+			height: 1px;
+			background-color: $lightGreen3;
 		}
 	}
 }

@@ -35,6 +35,7 @@ const trees = usetreeSpeciesStore()
 
     @include max-screen(991px) {
         margin-bottom: 15px;
+        width: fit-content;
     }
 
     input {

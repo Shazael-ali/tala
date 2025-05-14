@@ -2,6 +2,8 @@ import { api } from "@/lib/api"
 import { defineStore } from "@node_modules/pinia/dist/pinia"
 import { computed, onMounted, ref, shallowRef, watch } from "vue"
 import { language } from "../../../lib/metadata"
+import { serialize } from "@/lib/helper/object"
+import { mdiTurkey } from "@/lib/icons"
 
 interface Category {
 	id: number
@@ -11,18 +13,18 @@ interface Category {
 
 export const usetreeSpeciesStore = defineStore("treeSpecies", () => {
 	const treeSpecies = ref<Category[]>([])
-	let categories = <Category[]>[]
+	const combinationCategories = shallowRef<{ [parentId: number]: number[] }>({})
 	const contents = shallowRef<any[]>([])
 	const keyword = ref<string>("")
 	const page = ref<number>(1)
-	const perPage = ref<number>(3)
+	const perPage = ref<number>(6)
 	const pages = ref<number>(0)
 	const total = ref<number>(0)
+	const isLoading = ref(true)
 	function fetchTreeSpeciesCategories() {
 		api()
 			.get("tree-species/get-all-categories")
 			.then((res: any) => {
-				// Map the categories, ensuring all required fields are present
 				treeSpecies.value = Object.values(res.data).map((category: any) => ({
 					id: category.id,
 					name:
@@ -57,6 +59,14 @@ export const usetreeSpeciesStore = defineStore("treeSpecies", () => {
 		return rootCategories
 	})
 
+	const selectCombinationCategories = (categories: {
+		[parentId: number]: number[]
+	}) => {
+		combinationCategories.value = categories
+		reset()
+		search()
+	}
+
 	const setKeyword = (value: string) => {
 		keyword.value = value
 		reset()
@@ -76,6 +86,12 @@ export const usetreeSpeciesStore = defineStore("treeSpecies", () => {
 		if (keyword.value.trim()) {
 			params.push(`keyword=${keyword.value.trim()}`)
 		}
+
+		if (combinationCategories.value) {
+			console.log(JSON.stringify(combinationCategories.value))
+			params.push(serialize(combinationCategories.value, "csid"))
+		}
+
 		api()
 			.get(`/tree-species/get-trees?${params.join("&")}`)
 			.then(({ data, header }: any) => {
@@ -83,7 +99,9 @@ export const usetreeSpeciesStore = defineStore("treeSpecies", () => {
 				page.value = parseInt(header("x-pagination-current-page")) ?? 1
 				perPage.value = parseInt(header("x-pagination-per-page")) ?? 1
 				pages.value = parseInt(header("x-pagination-page-count")) ?? 0
+
 				contents.value = [...contents.value, ...data]
+				isLoading.value = false
 			})
 			.catch((error) => {
 				console.error("API request error:", error)
@@ -115,5 +133,9 @@ export const usetreeSpeciesStore = defineStore("treeSpecies", () => {
 		setKeyword,
 		fetchTreeSpeciesCategories,
 		contents,
+		isLoading,
+		selectCombinationCategories,
+		page,
+		pages,
 	}
 })

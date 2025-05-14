@@ -7,6 +7,7 @@ use app\models\Category;
 use app\models\Content;
 use Exception;
 use yii\data\ActiveDataProvider;
+use yii\db\ActiveQuery;
 use yii\db\Expression;
 use yii\helpers\ArrayHelper;
 
@@ -23,6 +24,28 @@ class TreeSpeciesController extends Controller
         }
 
     }
+
+    public function combitationFilter($csid, ActiveQuery &$query)
+    {
+        $result = [];
+        $first = $csid[0];
+
+        if (is_array($first)) {
+            for ($i = 0; $i < count($first); $i++) {
+                $query->innerJoin(['content categorie' . ($i + 1) => 'content_category'], '`content categorie' . ($i + 1) . '`.`content_id` = `content`.`id`');
+            }
+        }
+        foreach ($csid as $list) {
+            $res = [];
+            foreach ($list as $i => $id) {
+                $res[] = ['content categorie' . ($i + 1) . '.category_id' => $id];
+            }
+            $result[] = ['AND', ...$res];
+        }
+
+        return ['OR', ...$result];
+    }
+
     public function actionGetTrees(){
 
         $csid = \get('csid');
@@ -39,13 +62,13 @@ class TreeSpeciesController extends Controller
             ->orderBy(['position' => SORT_DESC])
             ->groupBy(['content.id']);
 
-        // if ($csid) {
-        //     try {
-        //         $query->andWhere($this->combitationFilter($csid, $query));
-        //     } catch (\Exception $e) {
-        //         throw new Exception('Invalid category filter format :' . $e->getMessage());
-        //     }
-        // }
+        if ($csid) {
+            try {
+                $query->andWhere($this->combitationFilter($csid, $query));
+            } catch (\Exception $e) {
+                throw new Exception('Invalid category filter format :' . $e->getMessage());
+            }
+        }
         if ($keyword) {
             $query->andWhere(new Expression('local.title like :keyword OR local.excerpt like :keyword OR local.plain_text like :keyword OR json_EXTRACT(json_unquote(local.attrs), \'$.model\') like :keyword OR categoriesLocal.title like :keyword', [':keyword' => "%$keyword%"]));
         }
