@@ -3,6 +3,14 @@ import Filter from '../components/treeSpecies/filter.vue';
 import Search from '../components/treeSpecies/search.vue';
 import Tree from '../components/treeSpecies/tree.vue';
 
+type Props = {
+    title: string;
+    subtitle: string
+};
+
+const { title, subtitle } = defineProps<Props>();
+
+
 </script>
 <template>
     <div class="section">
@@ -10,7 +18,7 @@ import Tree from '../components/treeSpecies/tree.vue';
             <div class="img-container">
                 <div class="img"></div>
             </div>
-            <h2 class='title'>Welcome to Plants of Tala Nursery</h2>
+            <h2 class='title'>{{ title }}</h2>
             <div class="my-3">
                 <Search></Search>
             </div>
@@ -21,7 +29,7 @@ import Tree from '../components/treeSpecies/tree.vue';
         </div>
 
         <div class="subtitle">
-            <h3 class='common-subtitle'>All species </h3>
+            <h3 class='common-subtitle'>{{ subtitle }} </h3>
             <div class="line"></div>
 
         </div>

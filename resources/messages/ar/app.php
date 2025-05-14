@@ -28,6 +28,9 @@ return [
     'submit' => 'إرسال',
     'Riyadh, Saudi Arabia'=>'الرياض،السعودية',
     'More'=> 'المزيد',
+    'No data found !!'=> 'لم يتم العثور على أي بيانات !!',
+    'Search here'=> 'ابحث هنا',
+
 
 
 ];

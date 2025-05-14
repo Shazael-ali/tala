@@ -1,6 +1,11 @@
 <section class=" container main-tree">
 
-	{{ 'treeSpecies' | vue() }}
+	{% content "cms.contents.default.tree-species" %}
+
+	{{ 'treeSpecies' | vue({title:content.local.title,subtitle:content.local.attrs.title}) }}
+
+
+	{% endcontent %}
 
 
 </section>
