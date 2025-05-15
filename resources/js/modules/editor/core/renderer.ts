@@ -29,7 +29,7 @@ export function render(content: Content, showMore: number) {
 				item.type
 			} ${block.classes.join(
 				" ",
-			)} my-1" data-aos="${animation}" data-aos-duration="1000">
+			)} my-1 aos-init aos-animate" data-aos="${animation}" data-aos-duration="1000">
                     ${tunes(block.render(), item)}
                 </div>
             `)

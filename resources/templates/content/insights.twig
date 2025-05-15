@@ -1,14 +1,21 @@
 <section class='inner-insights'>
 	<div class="container">
-		<div class="image">
+		<div class="image" data-aos="fade-up" data-aos-duration="3000">
+
 			<img src="{{ model.attrs.image.url }}" alt="insights image">
 		</div>
 	</div>
 	<div class="container container-editor ">
 
-		<h1 class="title ">{{model.local.title}}</h1>
-		<div class='my-3'>{{model.local.excerpt}}</div>
-		<web-view blocks="{{ {content: model.local.blocks , showMore: model.attrs.showMore} | json }}" class="content-view"></web-view>
+		<h1 class="title " data-aos="{% if lang.value == 'ar' %}fade-left{% else %}fade-right{% endif %}" data-aos-duration="3000">{{model.local.title}}</h1>
+
+		<div class='my-3' data-aos="{% if lang.value == 'ar' %}fade-left{% else %}fade-right{% endif %}" data-aos-duration="3000">{{model.local.excerpt}}</div>
+
+
+		<div data-aos="{% if lang.value == 'ar' %}fade-left{% else %}fade-right{% endif %}" data-aos-duration="3000">
+			<web-view blocks="{{ {content: model.local.blocks , showMore: model.attrs.showMore} | json }}" class="content-view"></web-view>
+
+		</div>
 
 
 	</div>
