@@ -24,7 +24,7 @@
 		</div>
 	</div>
 </div>
-<div class='container my-5'>
+<div class='container my-5' style='overflow: hidden;'>
 	<h1 class='main-title text-center' data-aos="fade-down" data-aos-easing="linear" data-aos-duration="1500">
 
 		{{ content.local.aboutTitle  | t }}
@@ -66,7 +66,7 @@
 	<div class='container my-5'>
 		<div class="row">
 			<div class="counter">
-				<div data-aos="{% if lang.value == 'ar' %}fade-right{% else %}fade-left{% endif %}" data-aos-duration="1500">
+				<div data-aos="{% if lang.value == 'ar' %}zoom-out-right{% else %}zoom-out-right{% endif %}" data-aos-duration="1500">
 
 
 					<h1 class='main-title'>{{ content.local.projectTitle }}

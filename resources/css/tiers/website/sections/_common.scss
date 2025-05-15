@@ -21,10 +21,12 @@
 .main-title {
 	font-weight: 600;
 	color: $primary;
+	overflow: hidden;
 }
 .main-font {
 	font-size: 25px;
 	color: #0f221d;
+	overflow: hidden;
 }
 .custom-container {
 	margin: 0 100px;
