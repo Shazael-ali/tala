@@ -27,12 +27,16 @@
 					font-size: 48px;
 				}
 				@include xs {
-					font-size: 42px;
+					font-size: 36px;
+					line-height: 49px;
 				}
 			}
 			p {
 				margin-top: 20px;
 				font-size: 32px;
+				@include xs {
+					font-size: 20px;
+				}
 			}
 		}
 	}

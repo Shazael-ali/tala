@@ -131,10 +131,13 @@ watch(
             text-decoration: none;
 
             .images {
-                width: 100%;
                 height: 256px;
                 position: relative;
                 padding: 2rem 5rem;
+
+                @include min-screen(1720px) {
+                    height: 381px;
+                }
 
                 img {
                     width: 100%;

@@ -1,95 +1,53 @@
-{# <section class="inner-tree">
-	<div
-		class="container">{# <div class="row my-5">
+<section class="inner-tree">
+	<div class="container">
 
-									<div class="col-md-12 col-lg-6 tree-gallery">
-										<img src="images/svg/backgroundGreen.svg" alt="" class='background'>
-										<div class='swiperTree'>
-											{{ 'treeSwiper' | vue({trees:model.attrs.images}) }}
-										</div>
+		<div class="row my-5">
 
-									</div>
-									<div class="col-md-12 col-lg-6 details">
+			<div class="col-md-12 col-lg-6 tree-gallery" data-aos="fade-up" data-aos-duration="3000">
+				<img src="images/svg/backgroundGreen.svg" alt="" class='background'>
+				<div class='swiperTree'>
+					{{ 'treeSwiper' | vue({trees:model.attrs.images}) }}
+				</div>
 
-										<h1 class='main-title text-center'>{{model.local.title}}</h1>
-										<div class="location text-center">United Kingdom</div>
-
-
-										<p>{{ model.local.excerpt  }}</p>
-
-									</p>
-								</div> #}
-
-	{# </div>
-	<div class="row my-5">
-		<div class="request-content container">
-			<div class="form">
-				{{'treeSpeciesForm' | vue({form:model.attrs.form}) }}
 			</div>
-			<div class="details ">
-				<h1 class='main-title'>Bring Nature Closer to You!</h1>
-				<p class='my-3 text-center'>
-					Interested in this tree? Fill out the form below to request more details or place an order. Our team will get back to you with availability and next steps!
-
-				</p>
+			<div class="col-md-12 col-lg-6 details" data-aos="{% if lang.value == 'ar' %}zoom-out-right{% else %}zoom-out-left{% endif %}" data-aos-duration="3000">
 
 
-				<div>
-					<img src="/images/svg/plants.svg" alt="plant image">
+				<h1 class='main-title text-center'>{{model.local.title}}</h1>
+
+				<div class="location text-center d-flex justify-content-center align-items-center">
+					{% if  model.local.location %}
+						<svg width="25" height="24" viewbox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<path d="M12.4997 1.92856C14.7162 1.92856 16.8419 2.80904 18.4091 4.37631C19.9764 5.94358 20.8569 8.06925 20.8569 10.2857C20.8569 13.8171 18.3754 17.6657 13.4769 21.8726C13.2045 22.1065 12.8572 22.2351 12.4981 22.2347C12.139 22.2344 11.792 22.1053 11.52 21.8708L11.196 21.5897C6.51429 17.4926 4.14258 13.7383 4.14258 10.2857C4.14258 8.06925 5.02306 5.94358 6.59033 4.37631C8.1576 2.80904 10.2833 1.92856 12.4997 1.92856ZM12.4997 3.21427C10.6243 3.21427 8.82562 3.9593 7.49947 5.28545C6.17332 6.6116 5.42829 8.41024 5.42829 10.2857C5.42829 13.2874 7.61229 16.746 12.0403 20.6203L12.36 20.8971C12.3989 20.9306 12.4485 20.9489 12.4997 20.9489C12.551 20.9489 12.6006 20.9306 12.6394 20.8971C17.2817 16.9097 19.5712 13.3586 19.5712 10.2857C19.5712 9.35707 19.3882 8.43753 19.0329 7.57958C18.6775 6.72164 18.1566 5.94209 17.5 5.28545C16.8433 4.6288 16.0638 4.10793 15.2058 3.75255C14.3479 3.39718 13.4284 3.21427 12.4997 3.21427ZM12.4997 7.07142C13.3522 7.07142 14.1698 7.41006 14.7726 8.01286C15.3754 8.61565 15.714 9.43322 15.714 10.2857C15.714 11.1382 15.3754 11.9557 14.7726 12.5585C14.1698 13.1613 13.3522 13.5 12.4997 13.5C11.6472 13.5 10.8297 13.1613 10.2269 12.5585C9.62408 11.9557 9.28544 11.1382 9.28544 10.2857C9.28544 9.43322 9.62408 8.61565 10.2269 8.01286C10.8297 7.41006 11.6472 7.07142 12.4997 7.07142ZM12.4997 8.35713C11.9882 8.35713 11.4977 8.56032 11.136 8.922C10.7743 9.28367 10.5712 9.77421 10.5712 10.2857C10.5712 10.7972 10.7743 11.2877 11.136 11.6494C11.4977 12.0111 11.9882 12.2143 12.4997 12.2143C13.0112 12.2143 13.5018 12.0111 13.8634 11.6494C14.2251 11.2877 14.4283 10.7972 14.4283 10.2857C14.4283 9.77421 14.2251 9.28367 13.8634 8.922C13.5018 8.56032 13.0112 8.35713 12.4997 8.35713Z" fill="#1E453A"/>
+						</svg>
+						<div>
+							{{model.local.location}}
+						</div>
+
+					{% endif %}
+
+				</div>
+				<p>{{ model.local.excerpt  }}</p>
+
+			</div>
+		</div>
+
+
+		<div class="row">
+			<div class="request-content container">
+				<div class="form" data-aos="{% if lang.value == 'ar' %}fade-left{% else %}fade-right{% endif %}" data-aos-duration="3000">
+
+					{{'treeSpeciesForm' | vue({tree:{title:model.local.title, attrs:model.attrs, location: model.local.location, excerpt: model.local.excerpt,url:model.url}}) }}
+				</div>
+				<div class="detail" data-aos="{% if lang.value == 'ar' %}fade-right{% else %}fade-left{% endif %}" data-aos-duration="3000">
+
+					<h1 class='main-title text-center' data-aos="fade-down" data-aos-duration="3000">{{model.local.fromTitle}}</h1>
+
+					<p class='my-3 text-center' data-aos="fade-down" data-aos-duration="3000">{{ model.local.formDetails }}</p>
+					<div class='plants-image'></div>
 				</div>
 			</div>
 		</div>
-	</div>
-</div></section> #}
-
-<section class="inner-tree">
-<div class="container">
-
-<div class="row my-5">
-
-	<div class="col-md-12 col-lg-6 tree-gallery">
-		 <img src="images/svg/backgroundGreen.svg" alt="" class='background'>
-		<div class='swiperTree'>
-			{{ 'treeSwiper' | vue({trees:model.attrs.images}) }}
-
-
-		</div>
 
 	</div>
-	<div class="col-md-12 col-lg-6 details">
-
-
-		<h1 class='main-title text-center'>{{model.local.title}}</h1>
-		<div class="location text-center d-flex justify-content-center align-items-center">
-        {% if  model.local.location %}
-            <svg width="25" height="24" viewbox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M12.4997 1.92856C14.7162 1.92856 16.8419 2.80904 18.4091 4.37631C19.9764 5.94358 20.8569 8.06925 20.8569 10.2857C20.8569 13.8171 18.3754 17.6657 13.4769 21.8726C13.2045 22.1065 12.8572 22.2351 12.4981 22.2347C12.139 22.2344 11.792 22.1053 11.52 21.8708L11.196 21.5897C6.51429 17.4926 4.14258 13.7383 4.14258 10.2857C4.14258 8.06925 5.02306 5.94358 6.59033 4.37631C8.1576 2.80904 10.2833 1.92856 12.4997 1.92856ZM12.4997 3.21427C10.6243 3.21427 8.82562 3.9593 7.49947 5.28545C6.17332 6.6116 5.42829 8.41024 5.42829 10.2857C5.42829 13.2874 7.61229 16.746 12.0403 20.6203L12.36 20.8971C12.3989 20.9306 12.4485 20.9489 12.4997 20.9489C12.551 20.9489 12.6006 20.9306 12.6394 20.8971C17.2817 16.9097 19.5712 13.3586 19.5712 10.2857C19.5712 9.35707 19.3882 8.43753 19.0329 7.57958C18.6775 6.72164 18.1566 5.94209 17.5 5.28545C16.8433 4.6288 16.0638 4.10793 15.2058 3.75255C14.3479 3.39718 13.4284 3.21427 12.4997 3.21427ZM12.4997 7.07142C13.3522 7.07142 14.1698 7.41006 14.7726 8.01286C15.3754 8.61565 15.714 9.43322 15.714 10.2857C15.714 11.1382 15.3754 11.9557 14.7726 12.5585C14.1698 13.1613 13.3522 13.5 12.4997 13.5C11.6472 13.5 10.8297 13.1613 10.2269 12.5585C9.62408 11.9557 9.28544 11.1382 9.28544 10.2857C9.28544 9.43322 9.62408 8.61565 10.2269 8.01286C10.8297 7.41006 11.6472 7.07142 12.4997 7.07142ZM12.4997 8.35713C11.9882 8.35713 11.4977 8.56032 11.136 8.922C10.7743 9.28367 10.5712 9.77421 10.5712 10.2857C10.5712 10.7972 10.7743 11.2877 11.136 11.6494C11.4977 12.0111 11.9882 12.2143 12.4997 12.2143C13.0112 12.2143 13.5018 12.0111 13.8634 11.6494C14.2251 11.2877 14.4283 10.7972 14.4283 10.2857C14.4283 9.77421 14.2251 9.28367 13.8634 8.922C13.5018 8.56032 13.0112 8.35713 12.4997 8.35713Z" fill="#1E453A"/>
-            </svg>
-            <div>
-                {{model.local.location}}
-            </div>
-
-        {% endif %}
-
-       </div>
-		<p>{{ model.local.excerpt  }}</p>
-
-	</div>
-</div>
-
-
-<div class="row">
-	<div class="request-content container">
-		<div class="form">
-			{{'treeSpeciesForm' | vue({tree:{title:model.local.title, attrs:model.attrs, location: model.local.location, excerpt: model.local.excerpt,url:model.url}}) }}
-		</div>
-		<div class="detail">
-			<h1 class='main-title'>{{model.local.fromTitle}}</h1>
-			<p class='my-3 text-center'>{{ model.local.formDetails }}</p>
-			<div class='plants-image'></div>
-		</div>
-	</div>
-</div>
-
-</div>
 </section>

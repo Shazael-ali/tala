@@ -2,7 +2,7 @@
 
 	<div class="row">
 		<div class="col-md-12 col-lg-6">
-			<div class='main-content' data-aos="{% if lang.value == 'ar' %}fade-right{% else %}fade-left{% endif %}" data-aos-duration="">
+			<div class='main-content' data-aos="{% if lang.value == 'ar' %}fade-right{% else %}fade-left{% endif %}" data-aos-duration="3000">
 
 				<div class="title">{{content.local.excerpt | t | nl2br}}</div>
 				<p class="description">{{content.local.description | t | nl2br}}</p>
@@ -29,7 +29,7 @@
 
 		{{ content.local.aboutTitle  | t }}
 	</h1>
-	<p class='main-font text-center' data-aos="{% if lang.value == 'ar' %}fade-right{% else %}fade-left{% endif %}" data-aos-duration="1500">
+	<p class='main-font text-center' data-aos="{% if lang.value == 'ar' %}fade-right{% else %}fade-left{% endif %}" data-aos-duration="3000">
 
 		{{ content.local.aboutDetails  | t }}</p>
 	<div class='btn-common text-center'>
@@ -102,7 +102,7 @@
 		<div class="parent">
 			{%  for project in projects %}
 				{% if project.attrs.featured %}
-					<div class="child" {% if app.lang == 'ar' %} style="text-align: right;" {% endif %} data-aos="fade-up" data-aos-duration="2000">
+					<div class="child" {% if app.lang == 'ar' %} style="text-align: right;" {% endif %} data-aos="{% if lang.value == 'ar' %}fade-left{% else %}fade-right{% endif %}" data-aos-duration="2000">
 
 						<a href="{{ project.url }}">
 							<div class='images'><img src="{{ project.attrs.image.url }}" alt="project" loading="lazy"></div>

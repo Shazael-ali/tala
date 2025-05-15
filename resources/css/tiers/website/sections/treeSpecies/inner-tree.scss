@@ -39,6 +39,8 @@
 		align-items: center;
 		justify-content: center;
 		margin-top: 50px;
+		overflow: hidden;
+
 		@include xs {
 			margin-top: 100px;
 		}
@@ -54,18 +56,25 @@
 	.request-content {
 		margin: 10rem 0;
 		display: flex;
+		overflow: hidden;
 		gap: 200px;
 		@include max-screen(992px) {
 			margin: 5rem 0;
 			flex-direction: column;
+			gap: 95px;
 		}
 		.form {
-			width: 70%;
+			width: 50%;
 			margin-top: 10px;
+
 			@include max-screen(992px) {
 				width: 100%;
 			}
 			.tree-form {
+				width: 70%;
+				@include max-screen(992px) {
+					width: 100%;
+				}
 				input,
 				textarea {
 					height: 50px;
@@ -119,6 +128,10 @@
 			}
 		}
 		.detail {
+			width: 50%;
+			@include max-screen(992px) {
+				width: 100%;
+			}
 			p {
 				font-size: 18px;
 				color: $info;

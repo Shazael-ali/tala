@@ -85,6 +85,7 @@
 		justify-content: space-between;
 		margin: 0 auto;
 		flex-wrap: wrap;
+		overflow: hidden;
 		@include max-screen(900px) {
 			flex-direction: column;
 		}
