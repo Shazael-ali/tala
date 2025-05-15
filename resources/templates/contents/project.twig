@@ -9,7 +9,11 @@
 	<div class='projects-section'>
 		<div class="parent">
 			{%  for project in contents %}
-				<div class="child">
+
+
+				<div class="child" data-aos="{% if lang.value == 'ar' %}fade-left{% else %}fade-right{% endif %}" data-aos-offset="300" data-aos-duration='3000' data-aos-easing="ease-in-sine">
+
+
 					<a href="{{ project.url }}">
 						<div class='images'><img src="{{ project.attrs.image.url }}" alt="project" loading="lazy"></div>
 						<p class='title'>

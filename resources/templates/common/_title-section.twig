@@ -9,7 +9,9 @@
 	</div>
 
 	{% if subtitle  %}
-		<h3 class='common-subtitle'>{{ subtitle | t}}</h3>
+		<h3 class='common-subtitle' data-aos="{% if lang.value == 'ar' %}fade-left{% else %}fade-right{% endif %}" data-aos-duration="2000">{{ subtitle | t}}</h3>
+
+
 	{% endif %}
 
 </div>
