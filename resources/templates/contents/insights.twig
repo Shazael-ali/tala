@@ -7,8 +7,12 @@
 	<section class='insights-section mt-4 mb-2'>
 		<div class="container">
 			<div class="row">
-				<div class="col-md-12">
+				<div class="col-md-12" data-aos = "{% if lang.value == 'ar' %}fade-left{% else %}fade-right{% endif %}" data-aos-offset="300" data-aos-duration='3000' data-aos-easing="ease-in-sine">
+
+
 					<a href="{{ content.url }}">
+
+
 						<div class="insight-container">
 							<div class="content">
 								<h4 class="title">{{content.local.title}}</h4>

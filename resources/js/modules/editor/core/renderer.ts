@@ -1,5 +1,6 @@
 import * as list from "@/modules/editor/views"
 import { tunes } from "./tunes"
+import { language } from "@/lib/metadata"
 
 export type Content = {
 	time: string
@@ -21,10 +22,14 @@ export function render(content: Content, showMore: number) {
 		if (Object.hasOwn(list, item.type)) {
 			const cls = list[item.type].default
 			const block = new cls(item)
+			const animation = language() === "ar" ? "fade-left" : "fade-right"
+
 			out.push(`
                 <div id="${block.id}" class="block block-${
 				item.type
-			} ${block.classes.join(" ")} my-1">
+			} ${block.classes.join(
+				" ",
+			)} my-1" data-aos="${animation}" data-aos-duration="1000">
                     ${tunes(block.render(), item)}
                 </div>
             `)
