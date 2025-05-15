@@ -36,6 +36,7 @@
     "@popperjs/core": "^2.11.8",
     "@vueuse/components": "^12.5.0",
     "@vueuse/core": "^12.5.0",
+    "aos": "^2.3.4",
     "bootstrap": "^5.3.3",
     "editorjs-alert": "^1.1.4",
     "editorjs-color": "^1.0.0",

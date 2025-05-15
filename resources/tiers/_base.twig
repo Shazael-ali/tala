@@ -15,6 +15,9 @@
 			{{ html.csrfMetaTags | raw }}
 			<script>{{ initJavascriptData(tier()) }}</script>
 			{{ void(this.head) }}
+			<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css"/>
+
+
 		</head>
 		{% block body %}
 			<body class="{{ isGuest() ? 'is-guest' : 'is-auth' }} route-{{ route() | replace({'/':'-'}) }} {{ this.blocks['bodyClass'] is defined ? this.blocks['bodyClass']: '' }} {{ this.blocks['layoutClass'] is defined ? this.blocks['layoutClass']: '' }}" {{ this.blocks['bodyData'] is defined ? this.blocks['bodyData']: '' }} style="{{ this.blocks['bodyStyle'] is defined ? this.blocks['bodyStyle']: '' }}">
@@ -26,6 +29,12 @@
 				{{ this.blocks['end'] is defined ? this.blocks['end'] | raw: '' }}
 				{{ void(this.endBody()) }}
 			</body>
+			<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+			<script>
+				AOS.init();
+			</script>
+
+
 		{% endblock %}
 	</html>
 	{{ void(this.endPage()) }}

@@ -73,9 +73,11 @@
 							{{ 'pages' | t}}
 						</div>
 						<div class='pages'>
-							{{ "Projects" | t | link('/default/content',{type: '' | ref},{ class:'page'}) }}
-							{{ "Tree Species" | t | link('/default/content',{id: '' | ref},{ class:'page'}) }}
-							{{ "Insights" | t | link('/default/content',{id: '' | ref},{ class:'page'}) }}
+							{{ "Projects" | t | link('/default/contents',{type: 'project'},{ class:'page'}) }}
+							{{ "Tree Species" | t | link('/default/contents',{type: 'tree-species' },{ class:'page'}) }}
+							{{ "Insights"  | t | link("/default/contents",{type:'insights'},{ class:'page'})}}
+
+
 						</div>
 					</div>
 					<div class="col-6  col-sm-6  col-md-6 col-lg-2  mb-3">
@@ -85,9 +87,13 @@
 
 						<div class='pages'>
 
-							{{ "Mission" | t | link('/default/content',{id: '' | ref},{ class:'page'}) }}
-							{{ "Vision" | t | link('/default/content',{id: '' | ref},{ class:'page'}) }}
-							{{ "Partners" | t | link('/default/content',{id: '' | ref},{ class:'page'}) }}
+
+							{{ "Mission" | t | link('/about-us#mission',{},{class:'page'}) }}
+							{{ "Vision" | t | link('/about-us#vision',{},{class:'page'}) }}
+							{{ "Partners" | t | link('/about-us#partners',{},{class:'page'}) }}
+							{# scroll-btn" data-target="section1 #}
+
+
 						</div>
 					</div>
 					<div class="col-6  col-sm-6 col-md-6 col-lg-3  mb-3">

@@ -11,12 +11,12 @@ import { translate } from '@/lib/metadata';
     </div>
 
     <div class="element">
-        <div><a href="#"> {{ translate('Home') }} </a></div>
-        <div><a href="#"> {{ translate('About Us') }} </a> </div>
-        <div><a href="#"> {{ translate('Tree Species') }} </a></div>
-        <div><a href="#"> {{ translate('Projects') }} </a></div>
-        <div><a href="#"> {{ translate('Insights') }} </a></div>
-        <div><a href="#"> {{ translate('Contact Us') }}</a> </div>
+        <div><a href="/"> {{ translate('Home') }} </a></div>
+        <div><a href="/about-us"> {{ translate('About Us') }} </a> </div>
+        <div><a href="/tree-species"> {{ translate('Tree Species') }} </a></div>
+        <div><a href="/project"> {{ translate('Projects') }} </a></div>
+        <div><a href="/insights"> {{ translate('Insights') }} </a></div>
+        <div><a href="/contact"> {{ translate('Contact Us') }}</a> </div>
 
 
 

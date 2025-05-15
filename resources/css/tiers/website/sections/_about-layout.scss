@@ -1,5 +1,11 @@
 .content-about {
 	margin: 5rem 0;
+	.main-title,
+	.main-font {
+		@include xs {
+			text-align: center;
+		}
+	}
 	.about-random-image {
 		display: flex;
 		justify-content: flex-end;

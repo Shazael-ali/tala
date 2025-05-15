@@ -43,6 +43,8 @@ watch(
                     class="tree"
                     v-for="(tree, index) in trees.contents"
                     :key="index"
+                    data-aos="fade-up"
+                    data-aos-duration="2000"
                 >
                     <a :href="tree.url">
                         <div

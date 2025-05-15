@@ -2,12 +2,15 @@
 	<div class="container">
 		<div class="row my-5">
 			<div class="col-md-12 col-lg-5 d-flex flex-column justify-content-center">
-				<h1 class="main-title my-2">{{ model.local.title | t }}</h1>
-				<p class='main-font'>{{ model.local.excerpt | t }}</p>
+				<h1 class="main-title my-2" data-aos="{% if lang.value == 'ar' %}fade-left{% else %}fade-right{% endif %}" data-aos-duration="3000">{{ model.local.title | t }}</h1>
+
+				<p class='main-font' data-aos="{% if lang.value == 'ar' %}fade-left{% else %}fade-right{% endif %}" data-aos-duration="3000">{{ model.local.excerpt | t }}</p>
+
 			</div>
 
 			<div class="col-md-12 col-lg-7">
-				<div class='about-random-image'>
+				<div class='about-random-image' data-aos="fade-up" data-aos-duration="3000">
+
 					<div class='first-section'>
 						<img src="{{ model.attrs.section_one_gallery[0].url }}" alt="gallery">
 					</div>
@@ -40,7 +43,8 @@
 	<div class="container">
 		<div class="row">
 			<div class="col-md-12">
-				<h1 class="main-title text-center my-2">
+				<h1 class="main-title text-center my-2" data-aos="fade-down" data-aos-easing="linear" data-aos-duration="1500">
+
 					{{ model.local.attrs.title | t }}
 				</h1>
 			</div>
@@ -48,9 +52,13 @@
 
 		<div class="row my-5">
 			<div class="col-md-12">
-				<div class="MVV">
+				<div class="MVV" id='vision'>
+
+
 					{% for principle in model.local.attrs.CorePrinciples %}
-						<div class='main-about-layout'>
+						<div class='main-about-layout' id="mission" {% if app.lang == 'ar' %} style="text-align: right;" {% endif %} data-aos="fade-up" data-aos-duration="2000">
+
+
 							<div class='image mb-3'>
 								<img src="{{ principle.image.url }}" alt="mission icon">
 							</div>
@@ -70,10 +78,13 @@
 		<div class="row">
 
 			<div class="col-md-12">
-				<h2 class="main-title my-2 text-center">{{ model.local.attrs.testimonialsTitle | t }}</h2>
+				<h2 class="main-title my-2 text-center" data-aos="fade-down" data-aos-easing="linear" data-aos-duration="1500">{{ model.local.attrs.testimonialsTitle | t }}</h2>
+
 			</div>
 		</div>
-		<div class="row my-2">
+		<div class="row my-2" data-aos="{% if lang.value == 'ar' %}fade-left{% else %}fade-right{% endif %}" data-aos-duration="3000">
+
+
 			{% contents type="testimonials" sort="position" %}
 			{{ 'Testimonials' | vue({ testimonials: contents | map((content) => content.toArray([],['local'])) }) }}
 			{% endcontents %}
@@ -82,12 +93,13 @@
 
 	<div class="container">
 		<div class="row">
-			<div class="col-md-12">
+			<div class="col-md-12" data-aos="fade-down" data-aos-easing="linear" data-aos-duration="1500">
+
 				<h2 class="main-title my-2 text-center">{{ model.local.attrs.partnersTitle | t }}</h2>
 				<p class='main-font text-center my-2'>{{ model.local.attrs.partnersDetails | t }}</p>
 			</div>
 		</div>
-		<div class="row my-2">
+		<div class="row my-2" id='partners' data-aos="{% if lang.value == 'ar' %}fade-left{% else %}fade-right{% endif %}" data-aos-duration="3000">
 			{% contents type="partners" sort="position" %}
 			{{ 'partners' | vue({ partners: contents | map((contents) => contents.toArray([], ['local'])) }) }}
 			{% endcontents %}

@@ -2,14 +2,13 @@
 	<div class="container my-5">
 		<div class="row">
 			<div class="col-md-12 col-lg-6 mb-5">
-				<div class="img-container">
+				<div class="img-container" data-aos="fade-up" data-aos-duration="3000">
 					<img src="{{ model.attrs.innerImage.url }}" alt="project image">
-
 				</div>
-
 			</div>
 			<div class="col-md-12 col-lg-6 mb-5 ">
-				<div class="cons">
+				<div class="cons" data-aos="{% if lang.value == 'ar' %}fade-left{% else %}fade-right{% endif %}" data-aos-duration="3000">
+
 					<h1 class='main-title'>{{model.local.title | t}}</h1>
 					<div class="status">
 						{% if model.attrs.status == 0 %}
