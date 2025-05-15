@@ -2,6 +2,7 @@
 	display: flex;
 	justify-content: space-between;
 	flex-wrap: wrap;
+	overflow: hidden;
 	> div {
 		@include max-screen(990px) {
 			margin: 15px 2rem;
@@ -25,6 +26,7 @@
 .form-info {
 	display: flex;
 	gap: 5rem;
+	overflow: hidden;
 	@include max-screen(990px) {
 		flex-direction: column;
 	}
@@ -81,6 +83,7 @@
 		}
 		.social {
 			display: flex;
+			overflow: hidden;
 			justify-content: end;
 			gap: 5rem;
 			@include max-screen(990px) {
