@@ -32,7 +32,8 @@
 	<p class='main-font text-center' data-aos="{% if lang.value == 'ar' %}fade-right{% else %}fade-left{% endif %}" data-aos-duration="3000">
 
 		{{ content.local.aboutDetails  | t }}</p>
-	<div class='btn-common text-center'>
+	<div class='btn-common text-center' data-aos="{% if lang.value == 'ar' %}fade-right{% else %}fade-left{% endif %}" data-aos-duration="2000">
+
 		<a href="/about-us">{{'About Us' | t}}</a>
 
 	</div>
@@ -85,10 +86,10 @@
 </section>
 
 <div class='container my-5'>
-	<h1 class='main-title text-center' data-aos="fade-down" data-aos-easing="linear" data-aos-duration="1500">{{content.local.resources}}</h1>
+	<h1 class='main-title text-center' data-aos="fade-down" data-aos-easing="linear" data-aos-duration="3000">{{content.local.resources}}</h1>
 
 
-	<div class="resourse">
+	<div class="resourse" data-aos="{% if lang.value == 'ar' %}fade-right{% else %}fade-left{% endif %}" data-aos-duration="3000">
 
 		{{ 'ourResourse' | vue({resourses:resources}) }}
 	</div>

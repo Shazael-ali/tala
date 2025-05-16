@@ -204,7 +204,6 @@ onUnmounted(() => {
     display: flex;
     align-items: center;
     gap: 15px;
-
     flex-wrap: wrap;
 
     .dropdown-container {
@@ -248,6 +247,8 @@ onUnmounted(() => {
         background-color: $lightGreen2;
         margin: 10px 0;
         z-index: 10;
+        overflow-y: auto;
+        max-height: 250px;
 
         .element {
             text-transform: capitalize;
