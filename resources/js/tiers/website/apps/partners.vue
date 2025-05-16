@@ -21,7 +21,7 @@ onMounted(() => {
     if (swiperp.value) {
         swiperInstance.value = new Swiper(swiperp.value, {
             modules: [Navigation, Autoplay],
-            slidesPerView: 6,
+            slidesPerView: 5,
             spaceBetween: 5,
             autoplay: true,
             loop: true,
@@ -37,7 +37,7 @@ onMounted(() => {
                 575: { slidesPerView: 2 },
                 768: { slidesPerView: 3 },
                 992: { slidesPerView: 4 },
-                1200: { slidesPerView: 6 }
+                1200: { slidesPerView: 5 }
             },
         });
     }
@@ -47,7 +47,7 @@ onMounted(() => {
 <template>
     <div
         ref="swiperp"
-        class="swiper resources-swiper my-5"
+        class="swiper partner-swiper my-5"
     >
         <div class="swiper-wrapper">
             <div
@@ -73,12 +73,22 @@ onMounted(() => {
 @import 'swiper/css/effect-fade';
 @import 'swiper/css/scrollbar';
 
-.resources-swiper {
+.partner-swiper {
     width: 100%;
     height: 250px;
 
     .swiper-slide {
-        // width: 206px !important;
+        width: 239px !important;
+
+        @include min-screen(1720px) {
+            width: 325px !important;
+            // height: 240px !important;
+        }
+
+        @include xs {
+            width: 100%
+        }
+
         display: flex;
         align-items: center;
         justify-content: center;

@@ -21,8 +21,8 @@ onMounted(() => {
     if (swiperEl.value) {
         swiperInstance.value = new Swiper(swiperEl.value, {
             modules: [Navigation, Autoplay],
-            slidesPerView: 6, // Start with 1 for fade effect
-            spaceBetween: 5,
+            slidesPerView: 5,
+            spaceBetween: 10,
             autoplay: true,
             loop: true,
             speed: 200,
@@ -37,7 +37,7 @@ onMounted(() => {
                 575: { slidesPerView: 2 },
                 768: { slidesPerView: 3 },
                 992: { slidesPerView: 4 },
-                1200: { slidesPerView: 6 }
+                1200: { slidesPerView: 5 }
             },
         });
     }
@@ -78,7 +78,17 @@ onMounted(() => {
     height: 250px;
 
     .swiper-slide {
-        // width: 206px !important;
+        width: 239px !important;
+
+        @include min-screen(1720px) {
+            width: 316px !important;
+            height: 240pxs !important;
+        }
+
+        @include xs {
+            width: 100%
+        }
+
         display: flex;
         align-items: center;
         justify-content: center;

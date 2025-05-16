@@ -347,7 +347,7 @@
     ]
   },
   "resources/js/tiers/website/startup/ourResourse.ts": {
-    "file": "apps/ourresourse.DqJ9EYqa.js",
+    "file": "apps/ourresourse.B4LAh89O.js",
     "name": "website_ourresourse",
     "src": "resources/js/tiers/website/startup/ourResourse.ts",
     "isEntry": true,
@@ -364,7 +364,7 @@
     ]
   },
   "resources/js/tiers/website/startup/partners.ts": {
-    "file": "apps/partners.uPTbekqU.js",
+    "file": "apps/partners.DkyPfidN.js",
     "name": "website_partners",
     "src": "resources/js/tiers/website/startup/partners.ts",
     "isEntry": true,
