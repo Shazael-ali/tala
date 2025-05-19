@@ -1,10 +1,13 @@
 <section class='inner-project'>
 	<div class="container my-5">
 		<div class="row">
-			<div class="col-md-12 col-lg-6 mb-5">
-				<div class="img-container" data-aos="fade-up" data-aos-duration="3000">
-					<img src="{{ model.attrs.innerImage.url }}" alt="project image">
-				</div>
+			<div class="col-md-12 col-lg-6 mb-5" style='position: relative;'>
+
+
+				<div class='project-img' style='--url:url({{ model.attrs.innerImage.url }})'></div>
+				<div class="img-container"></div>
+
+
 			</div>
 			<div class="col-md-12 col-lg-6 mb-5 ">
 				<div class="cons" data-aos="{% if lang.value == 'ar' %}fade-left{% else %}fade-right{% endif %}" data-aos-duration="3000">

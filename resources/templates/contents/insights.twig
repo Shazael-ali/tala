@@ -3,11 +3,14 @@
 {% endcontent %}
 
 {% contents type="insights" sort="position" %}
-{% for content in contents %}
-	<section class='insights-section mt-4 mb-2'>
-		<div class="container">
+<section class='insights-section '>
+
+	{% for content in contents %}
+
+		<div class="container mt-4 mb-2">
+
 			<div class="row">
-				<div class="col-md-12" data-aos = "{% if lang.value == 'ar' %}fade-left{% else %}fade-right{% endif %}" data-aos-offset="300" data-aos-duration='3000' data-aos-easing="ease-in-sine">
+				<div class="col-md-12" data-aos="{% if lang.value == 'ar' %}fade-left{% else %}fade-right{% endif %}" data-aos-offset="300" data-aos-duration='1500' data-aos-easing="ease-in-sine">
 
 
 					<a href="{{ content.url }}">
@@ -29,8 +32,7 @@
 				</div>
 			</div>
 		</div>
+	{% endfor %}
+</section>
 
-	</section>
-
-{% endfor %}
 {% endcontents %}
