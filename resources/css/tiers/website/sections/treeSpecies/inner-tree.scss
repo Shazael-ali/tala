@@ -25,6 +25,10 @@
 			width: 100%;
 			z-index: 2;
 			left: 18%;
+			@include ar {
+				left: 0;
+				right: 18%;
+			}
 			@include max-screen(992px) {
 				top: 0;
 				height: 100%;
