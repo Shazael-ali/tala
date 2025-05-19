@@ -51,6 +51,7 @@
 		overflow-y: auto;
 		display: flex;
 		flex-direction: column;
+		font-family: poppins, sans-serif;
 		.container {
 			@include min-screen(1720px) {
 				max-width: 1700px !important;

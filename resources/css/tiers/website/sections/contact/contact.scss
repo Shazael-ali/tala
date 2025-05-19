@@ -39,6 +39,10 @@
 			}
 
 			.contact-form {
+				margin-right: 0.5rem;
+				@include en {
+					margin-left: 0.5rem;
+				}
 				input,
 				textarea {
 					height: 63px;

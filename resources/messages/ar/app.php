@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'Home' => 'الصَفْحة الرَئيسيّة',
+    'Home' => 'الصفحة الرئيسية',
     'All rights reserved' => 'جميع الحقوق محفوظة',
     'Powered by' => 'نفّذ من قبل',
     'About Us' => 'من نحن',
@@ -9,7 +9,7 @@ return [
     'Projects' => 'المشاريع',
     'Insights' => 'تحليلات',
     'Contact Us' => 'تواصل معنا',
-    'pages' => 'الصفحات',
+    'Pages' => 'الصفحات',
     'Reach Us' => 'تواصل معنا',
     'Follow Us'=> 'تابعنا',
     'Mission'=>'المهام',
