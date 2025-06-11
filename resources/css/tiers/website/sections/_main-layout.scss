@@ -2,7 +2,13 @@
 
 .main-layout {
 	.header-wrapper {
-		overflow: hidden;
+		position: fixed;
+		top: 0;
+		z-index: 3;
+		min-height: 6rem;
+		width: 100%;
+		background-color: $white;
+		transition: background-color 0.1s ease, color 0.1s ease;
 		.responsive {
 			@include max-screen(1043px) {
 				width: 75%;
@@ -45,6 +51,7 @@
 			flex-direction: row;
 			gap: 30px;
 			height: 100px;
+
 			@include max-screen(1043px) {
 				display: none;
 			}
@@ -104,17 +111,15 @@
 				display: block;
 			}
 		}
-	}
-	&.header-top {
-		.header-wrapper {
-			position: absolute;
-			top: 0;
-			z-index: 3;
-			left: 0;
-			right: 0;
-			margin: auto;
+		&.scrolled {
+			background-color: $white;
+			box-shadow: rgba(0, 0, 0, 0.1) 0px 5px 15px;
+			min-height: 5rem !important;
 		}
 	}
+	&.header-top {
+	}
+
 	.body-wrapper {
 		overflow: hidden;
 		position: relative;

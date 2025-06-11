@@ -1,11 +1,12 @@
 {% extends '@resources/tiers/_base.twig' %}
 {% block html %}
-	{{ use('app/widgets/PageLoader') }}
-	{% set pageLoader = page_loader_widget({once:true}) %}
+	{{ use('app/widgets/Loader') }}
+	{% set loader = loader_widget() %}
 	{{ parent() }}
 {% endblock %}
 {% block body %}
 	{{ 'main-layout' | layoutClass }}
+	{{ loader | raw }}
 	{{ parent() }}
 {% endblock %}
 {% block content %}

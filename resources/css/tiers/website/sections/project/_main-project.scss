@@ -38,6 +38,10 @@
 					overflow: hidden;
 					text-overflow: ellipsis;
 					width: 97%;
+					@include xs {
+						font-size: 1rem;
+						width: 80%;
+					}
 				}
 				span {
 					font-size: 15px;
@@ -50,10 +54,10 @@
 					-webkit-box-orient: vertical;
 					-webkit-line-clamp: 2;
 					overflow: hidden;
-					height: 67px;
+					height: 60px;
 					@include xs {
 						font-size: 1rem;
-						height: 54px;
+						height: 48px;
 					}
 				}
 			}

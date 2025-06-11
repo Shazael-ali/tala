@@ -56,6 +56,9 @@
 			@include min-screen(1720px) {
 				max-width: 1700px !important;
 			}
+			@include min-screen(1600px) {
+				max-width: 1531px !important;
+			}
 		}
 	}
 	*::selection {

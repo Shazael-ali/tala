@@ -1,11 +1,9 @@
 <div class="container">
-	<div class='common-section' data-aos="{% if lang.value == 'ar' %}fade-left{% else %}fade-right{% endif %}" data-aos-duration="2000">
-
+	<div class='common-section'>
 		<div class="img-container">
 			<div class="img"></div>
 		</div>
-		<h2 class='title' data-aos="fade-down" data-aos-easing="linear" data-aos-duration="1500">{{title | t}}</h2>
-
+		<h2 class='title'>{{title | t}}</h2>
 	</div>
 
 	{% if subtitle  %}

@@ -15,32 +15,15 @@ const { title, subtitle } = defineProps<Props>();
 </script>
 <template>
     <div class="section">
-        <div
-            class='common-section'
-            :data-aos="language() === 'ar' ? 'fade-left' : 'fade-right'"
-            data-aos-duration="3000"
-        >
+        <div class='common-section'>
             <div class="img-container">
                 <div class="img"></div>
             </div>
-            <h2
-                class='title'
-                data-aos="fade-down"
-                data-aos-easing="linear"
-                data-aos-duration="1500"
-            >{{ title }}</h2>
-            <div
-                class="my-3"
-                :data-aos="language() === 'ar' ? 'fade-left' : 'fade-right'"
-                data-aos-duration="3000"
-            >
+            <h2 class='title'>{{ title }}</h2>
+            <div class="my-3">
                 <Search></Search>
             </div>
-            <div
-                class="my-4 filters-container"
-                :data-aos="language() === 'ar' ? 'fade-left' : 'fade-right'"
-                data-aos-duration="3000"
-            >
+            <div class="my-4 filters-container">
                 <Filter></Filter>
             </div>
 

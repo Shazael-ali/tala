@@ -79,6 +79,7 @@ onBeforeUnmount(() => observer?.disconnect());
                     :src="content.projectCompleted.image"
                     class="img-fluid"
                     :alt="content.projectCompleted.alt"
+                    loading="lazy"
                 >
             </div>
             <div class="counter-container-number counter-container-number-completed">
@@ -104,6 +105,7 @@ onBeforeUnmount(() => observer?.disconnect());
                     :src="content.satisfiedClient.image"
                     class="img-fluid"
                     :alt="content.satisfiedClient.alt"
+                    loading="lazy"
                 >
             </div>
         </div>
@@ -115,6 +117,7 @@ onBeforeUnmount(() => observer?.disconnect());
                     :src="content.planted.image"
                     class="img-fluid"
                     :alt="content.planted.alt"
+                    loading="lazy"
                 >
             </div>
             <div class="counter-container-number counter-container-number-planted">

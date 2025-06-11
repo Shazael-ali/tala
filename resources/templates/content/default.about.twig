@@ -12,27 +12,36 @@
 				<div class='about-random-image' data-aos="fade-up" data-aos-duration="3000">
 
 					<div class='first-section'>
-						<img src="{{ model.attrs.section_one_gallery[0].url }}" alt="gallery">
+						<img src="{{ model.attrs.section_one_gallery[0].url }}" alt="gallery" loading="lazy">
+
 					</div>
 
 					<div class='second-section'>
-						<div><img src="{{ model.attrs.section_second_gallery[0].url }}" alt=""></div>
-						<div><img src="{{ model.attrs.section_second_gallery[1].url }}" alt=""></div>
+						<div><img src="{{ model.attrs.section_second_gallery[0].url }}" alt="" loading="lazy"></div>
+
+						<div><img src="{{ model.attrs.section_second_gallery[1].url }}" alt="" loading="lazy"></div>
+
 					</div>
 
 					<div class='third-section'>
-						<div><img src="{{ model.attrs.section_third_gallery[0].url }}" alt=""></div>
-						<div><img src="{{ model.attrs.section_third_gallery[1].url }}" alt=""></div>
-						<div><img src="{{ model.attrs.section_third_gallery[2].url }}" alt=""></div>
+						<div><img src="{{ model.attrs.section_third_gallery[0].url }}" alt="" loading="lazy"></div>
+
+						<div><img src="{{ model.attrs.section_third_gallery[1].url }}" alt="" loading="lazy"></div>
+
+						<div><img src="{{ model.attrs.section_third_gallery[2].url }}" alt="" loading="lazy"></div>
+
 					</div>
 
 					<div class='fourth-section'>
-						<div><img src="{{ model.attrs.section_fourth_gallery[0].url }}" alt=""></div>
-						<div><img src="{{ model.attrs.section_fourth_gallery[1].url }}" alt=""></div>
+						<div><img src="{{ model.attrs.section_fourth_gallery[0].url }}" alt="" loading="lazy"></div>
+
+						<div><img src="{{ model.attrs.section_fourth_gallery[1].url }}" alt="" loading="lazy"></div>
+
 					</div>
 
 					<div class='fifth-section'>
-						<img src="{{ model.attrs.section_one_gallery[1].url }}" alt="gallery">
+						<img src="{{ model.attrs.section_one_gallery[1].url }}" alt="gallery" loading="lazy">
+
 					</div>
 				</div>
 			</div>
@@ -60,7 +69,8 @@
 
 
 							<div class='image mb-3'>
-								<img src="{{ principle.image.url }}" alt="mission icon">
+								<img src="{{ principle.image.url }}" alt="mission icon" loading="lazy">
+
 							</div>
 							<div class="cons">
 								<h2 class='title'>{{ principle.title | t }}</h2>
